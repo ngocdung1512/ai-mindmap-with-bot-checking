@@ -20,7 +20,6 @@ client = OpenAI(api_key=OPENAI_API_KEY)
 
 # === Xử lý JSON GPT trả về ===
 def extract_valid_json(text: str) -> dict:
-    # Xoá markdown block ```json
     text = re.sub(r"^```json\s*", "", text.strip(), flags=re.IGNORECASE)
     text = re.sub(r"\s*```$", "", text.strip())
 
@@ -54,31 +53,21 @@ def extract_valid_json(text: str) -> dict:
 
 # === Tạo sơ đồ tư duy từ văn bản ===
 def create_mindmap_from_text(text: str) -> dict:
-    # Phát hiện ngôn ngữ
     try:
         lang = detect(text)
     except Exception:
         lang = "vi"
 
-    if len(text.strip()) < 100:
-        # Tránh gửi prompt nếu văn bản quá ngắn
-        return {
-            "root": "Không tạo được sơ đồ",
-            "children": [{"text": "Nội dung không đủ chi tiết để tạo sơ đồ như yêu cầu."}]
-        }
+    # Đã bỏ chặn độ dài tối thiểu để linh hoạt hơn
 
     if lang == "en":
         prompt = f"""
-Please read the following content and convert it into a multi-level mindmap in JSON format.
+Please convert the following content into a multi-level mindmap in valid JSON format.
 
-Rules:
+Instructions:
 - Only return valid JSON.
-- DO NOT guess if the content lacks details.
-- If the content is too vague or abstract, return:
-{{
-  "root": "Cannot generate mindmap",
-  "children": [{{ "text": "Content is not detailed enough to generate a mindmap." }}]
-}}
+- If the content lacks detail, you may supplement it with logical and relevant ideas.
+- If the content is too vague, still attempt to infer reasonable structure.
 
 Format:
 {{
@@ -94,21 +83,17 @@ Format:
   ]
 }}
 
-Content to process:
+Content:
 {text}
 """.strip()
     else:
         prompt = f"""
-Bạn hãy đọc nội dung sau và tạo sơ đồ tư duy DẠNG ĐA CẤP theo mẫu JSON chuẩn dưới đây.
+Hãy chuyển nội dung sau thành một sơ đồ tư duy DẠNG ĐA CẤP theo định dạng JSON hợp lệ.
 
 Yêu cầu:
 - Chỉ trả về JSON hợp lệ.
-- Không tự suy diễn nếu nội dung không đủ chi tiết.
-- Nếu nội dung quá ngắn, trừu tượng, hoặc không rõ ràng thì trả về:
-{{
-  "root": "Không tạo được sơ đồ",
-  "children": [{{ "text": "Nội dung không đủ chi tiết để tạo sơ đồ như yêu cầu." }}]
-}}
+- Nếu nội dung chưa đủ chi tiết, bạn có thể bổ sung thêm các ý liên quan hợp lý để hoàn thiện sơ đồ.
+- Cố gắng suy luận sơ đồ phù hợp từ nội dung được cung cấp.
 
 Mẫu JSON:
 {{
@@ -135,7 +120,7 @@ Mẫu JSON:
   ]
 }}
 
-Nội dung cần xử lý:
+Nội dung:
 {text}
 """.strip()
 
