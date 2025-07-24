@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Mindmap</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/libs/jsmind/jsmind.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/static/libs/jsmind/jsmind.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <button id="sidebarToggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
+        <i data-lucide="share-2"></i>
+        <span class="sidebar-title">Sơ đồ của tôi</span>
+      </div>
+      <ul class="sidebar-section">
+        <li class="section-label">Tóm tắt Tài liệu</li>
+        <li class="pdf"><i data-lucide="file-text"></i><span>PDF</span></li>
+        <li class="doc"><i data-lucide="file"></i><span>Word / TXT</span></li>
+        <li class="ppt"><i data-lucide="sliders"></i><span>Slides (PPT)</span></li>
+        <li class="excel"><i data-lucide="table"></i><span>Bảng tính (Excel)</span></li>
+        <li class="csv"><i data-lucide="list"></i><span>CSV</span></li>
+        <li class="markdown"><i data-lucide="file-signature"></i><span>Markdown</span></li>
+
+        <li class="section-label">Tóm tắt Video</li>
+        <li class="youtube"><i data-lucide="youtube"></i><span>YouTube</span></li>
+        <li class="video"><i data-lucide="film"></i><span>Tệp Video</span></li>
+
+        <li class="section-label">Tóm tắt Văn bản</li>
+        <li class="text"><i data-lucide="align-left"></i><span>Văn bản thuần</span></li>
+
+        <li class="section-label">Tóm tắt Trang web</li>
+        <li class="web"><i data-lucide="globe"></i><span>Website / Blog</span></li>
+
+        <li class="section-label">Tóm tắt Âm thanh</li>
+        <li class="audio"><i data-lucide="mic"></i><span>Âm thanh / Podcast</span></li>
+
+        <li class="section-label">Tóm tắt Hình ảnh</li>
+        <li class="image"><i data-lucide="image"></i><span>Hình ảnh (OCR)</span></li>
+
+        <li class="import"><i data-lucide="upload"></i><span>Nhập khẩu</span></li>
+      </ul>
+
+      <button id="ask-anything-btn" class="ask-btn">🧠 Sáng Tạo MindMap</button>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <div class="mindmap-toolbar">
+        <button id="changeThemeBtn" title="Thay đổi kiểu hiển thị"><i data-lucide="palette"></i></button>
+        <button id="zoomInBtn" title="Phóng to"><i data-lucide="zoom-in"></i></button>
+        <button id="zoomOutBtn" title="Thu nhỏ"><i data-lucide="zoom-out"></i></button>
+        <button id="zoomFitBtn" title="Vừa khung"><i data-lucide="maximize-2"></i></button>
+        <button id="zoomResetBtn" title="Đặt lại zoom"><i data-lucide="refresh-ccw"></i></button>
+        <button id="switchLayoutBtn" title="Chuyển layout trái–phải"><i data-lucide="columns"></i><span>Change Format</span></button>
+        <button id="exportMindmapBtn" title="Xuất mindmap"><i data-lucide="download"></i><span>Xuất MindMap</span></button>
+        <button id="openAskModalBtn" title="MindMap Vạn Năng"><i data-lucide="bot"></i><span>MindMap Vạn Năng</span></button>
+      </div>
+
+      <div id="mindmapContainer" class="mindmap-container">
+        <p>Vùng hiển thị sơ đồ tư duy sẽ nằm ở đây.</p>
+      </div>
+      <div id="dynamicInputArea" class="upload-wrapper" style="display: none;"></div>
+    </main>
+  </div>
+
+  <!-- Modal hỏi chủ đề -->
+  <div id="ask-modal" class="ask-modal" style="display:none;">
+    <div class="ask-modal-content">
+      <span class="ask-modal-close" id="ask-modal-close">&times;</span>
+      <h2>Hỏi bất cứ điều gì</h2>
+      <p>Nghiên cứu về bất kỳ chủ đề nào hoặc động não ý tưởng. Tôi sẽ vẽ Mindmap cho bạn</p>
+      <textarea id="ask-modal-input" placeholder="Nhập câu hỏi hoặc chủ đề..."></textarea>
+      <label style="margin-top: 10px; display: block;">
+        <input type="checkbox" id="ask-modal-search-web" />
+        Tìm thêm thông tin từ Internet
+      </label>
+      <button id="ask-modal-send">Tạo sơ đồ</button>
+      <div id="ask-modal-loading" class="loading-circle" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- Nút mở chatbot -->
+  <div id="chat-toggle">
+    <img src="/static/assets/images/icon.gif" alt="Chatbot" />
+  </div>
+
+  <!-- Khung chatbot -->
+  <div id="chat-widget" class="chatbot-widget" style="display: none;">
+    <div class="chat-popup">
+      <div class="chat-header">
+        <span>Giải đáp thắc mắc</span>
+        <button onclick="clearChat()" class="close-icon-btn" aria-label="Close chat">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-ccw-dot-icon">
+            <path d="M3 2v6h6"/><path d="M21 12A9 9 0 0 0 6 5.3L3 8"/><path d="M21 22v-6h-6"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><circle cx="12" cy="12" r="1"/>
+          </svg>
+        </button>
+      </div>
+      <div id="chat-messages" class="chat-body"></div>
+      <div class="chat-input-area">
+        <textarea id="chat-input" placeholder="Nhập nội dung..." rows="1"></textarea>
+        <button onclick="sendChat()" class="send-icon-btn" aria-label="Send">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="#1c29d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               class="lucide lucide-send-icon">
+            <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/>
+            <path d="m21.854 2.147-10.94 10.939"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="/static/libs/jsmind/marked.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

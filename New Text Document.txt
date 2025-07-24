@@ -1,0 +1,159 @@
+index.html
+
+<button id="ask-anything-btn" class="ask-btn">Gì Cũng MindMap</button>
+    </aside>
+
+  <div id="ask-modal" class="ask-modal" style="display:none;">
+    <div class="ask-modal-content">
+      <span class="ask-modal-close" id="ask-modal-close">&times;</span>
+      <h2>Hỏi bất cứ điều gì</h2>
+      <p>Nghiên cứu về bất kỳ chủ đề nào hoặc động não ý tưởng. Tôi sẽ vẽ Mindmap cho bạn</p>
+      <textarea id="ask-modal-input" placeholder="Nhập câu hỏi hoặc chủ đề..."></textarea>
+      <button id="ask-modal-send">Gửi</button>
+    </div>
+  </div>
+
+
+document.getElementById('ask-anything-btn').onclick = function() {
+    // Hiện prompt để người dùng nhập câu hỏi
+    const userPrompt = prompt("Nhập câu hỏi hoặc chủ đề bạn muốn hỏi:");
+    if (userPrompt !== null && userPrompt.trim() !== "") {
+        // Xử lý câu hỏi ở đây, ví dụ: gửi lên server hoặc hiển thị ra màn hình
+        alert("Bạn vừa hỏi: " + userPrompt);
+        // TODO: Gửi userPrompt lên backend hoặc xử lý tiếp
+    }
+};
+
+style.css 
+/* ----------------- Ask Anything Button ----------------- */
+.ask-btn {
+    background: linear-gradient(90deg, #2196f3 0%, #21cbf3 100%);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 0;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: auto;
+    margin-bottom: 18px;
+    width: 100%;
+    box-shadow: 0 4px 16px rgba(33, 150, 243, 0.15);
+    transition: background 0.2s, transform 0.1s;
+    position: static;
+    display: block;
+    letter-spacing: 0.5px;
+    outline: none;
+}
+.ask-btn:hover {
+    background: linear-gradient(90deg, #1769aa 0%, #21cbf3 100%);
+    transform: translateY(-2px) scale(1.03);
+}
+
+.ask-modal {
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ask-modal-content {
+    background: #fff;
+    border-radius: 18px;
+    padding: 32px 28px 24px 28px;
+    box-shadow: 0 8px 32px rgba(33,150,243,0.10);
+    min-width: 350px;
+    max-width: 95vw;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+}
+.ask-modal-content h2 {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+}
+.ask-modal-content p {
+    margin: 0 0 18px 0;
+    color: #666;
+    text-align: center;
+}
+.ask-modal-content textarea {
+    resize: none;
+    min-height: 60px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    padding: 12px;
+    margin-bottom: 18px;
+    outline: none;
+    transition: border 0.2s;
+}
+.ask-modal-content textarea:focus {
+    border: 1.5px solid #2196f3;
+}
+#ask-modal-send {
+    background: linear-gradient(90deg, #2196f3 0%, #21cbf3 100%);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+#ask-modal-send:hover {
+    background: linear-gradient(90deg, #1769aa 0%, #21cbf3 100%);
+}
+.ask-modal-close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    font-size: 2rem;
+    color: #aaa;
+    cursor: pointer;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+.ask-modal-close:hover {
+    color: #2196f3;
+}
+
+
+app.js 
+// Modal hỏi bất cứ điều gì
+  const askModal = document.getElementById('ask-modal');
+  const askModalClose = document.getElementById('ask-modal-close');
+  const askModalSend = document.getElementById('ask-modal-send');
+  const askModalInput = document.getElementById('ask-modal-input');
+
+  if (askBtn && askModal && askModalClose && askModalSend && askModalInput) {
+    askBtn.onclick = function() {
+      askModal.style.display = 'flex';
+      askModalInput.focus();
+    };
+    askModalClose.onclick = function() {
+      askModal.style.display = 'none';
+    };
+    askModal.onclick = function(e) {
+      if (e.target === askModal) askModal.style.display = 'none';
+    };
+    askModalSend.onclick = function() {
+      const prompt = askModalInput.value.trim();
+      if (!prompt) {
+        alert('Vui lòng nhập câu hỏi hoặc chủ đề!');
+        return;
+      }
+      // TODO: Gửi prompt lên backend hoặc xử lý tiếp
+      alert('Bạn vừa hỏi: ' + prompt);
+      askModal.style.display = 'none';
+      askModalInput.value = '';
+    };
+  }
+});
