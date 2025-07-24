@@ -22,3 +22,4 @@ python-multipart
 pymupdf
 docx2txt
 unstructured
+networkx
