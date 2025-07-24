@@ -24,3 +24,4 @@ docx2txt
 unstructured
 networkx
 msoffcrypto-tool
+openpyxl
