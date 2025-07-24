@@ -1,24 +1,18 @@
+beautifulsoup4==4.13.4
 fastapi==0.116.1
-uvicorn==0.35.0
-openai==1.97.0
-langdetect==1.0.9
+httpx==0.28.1
+json5==0.12.0
 langchain==0.3.26
 langchain_community==0.3.27
-pydantic==2.11.7
-python-dotenv==1.1.1
-<<<<<<< Updated upstream
-pillow==11.3.0
-PyPDF2==3.0.1
-pdf2image==1.17.0
-beautifulsoup4==4.13.4
-httpx==0.28.1
-requests==2.32.4
-json5==0.12.0
-pytesseract==0.3.13
+langdetect==1.0.9
+openai==1.97.1
 pandas==2.3.1
-youtube_transcript_api==1.1.1
-yt_dlp==2025.6.30
-=======
+pdf2image==1.17.0
+Pillow==11.3.0
+pydantic==2.11.7
+PyPDF2==3.0.1
+pytesseract==0.3.13
+python-dotenv==1.1.1
 Requests==2.32.4
 setuptools==78.1.1
 uvicorn==0.35.0
@@ -29,9 +23,4 @@ pymupdf
 docx2txt
 unstructured
 networkx
-<<<<<<< Updated upstream
 msoffcrypto
->>>>>>> Stashed changes
-=======
-msoffcrypto
->>>>>>> Stashed changes
