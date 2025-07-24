@@ -1,9 +1,9 @@
-from fastapi import APIRouter, UploadFile, File
+from fastapi import APIRouter, UploadFile, File, Body
 from pydantic import BaseModel
 from backend.services import extractor
 from backend.services.mindmap_generator import create_mindmap_from_text
-from backend.services.web_search import search_web
 import textwrap
+from backend.services.web_search import search_web
 
 router = APIRouter()
 
@@ -25,7 +25,7 @@ class SubtopicRequest(BaseModel):
     search_on_web: bool = False
 
 # ==== Constants ====
-MAX_CHUNK_CHAR = 3000
+MAX_CHUNK_CHAR = 3000  # ~1500 tokens
 
 # ==== Shared Utility ====
 def generate_mindmap_chunks(text: str, root_name: str = "Mindmap"):
@@ -35,7 +35,13 @@ def generate_mindmap_chunks(text: str, root_name: str = "Mindmap"):
     for i, chunk in enumerate(chunks):
         try:
             sub_map = create_mindmap_from_text(chunk)
-            if sub_map.get("children"):
+            if (
+                sub_map.get("children")
+                and not (
+                    len(sub_map["children"]) == 1 and
+                    sub_map["children"][0].get("text") == "GPT trả về sai định dạng JSON"
+                )
+            ):
                 mindmap_children.append({
                     "text": f"Phần {i+1}",
                     "children": sub_map["children"]
@@ -49,9 +55,44 @@ def generate_mindmap_chunks(text: str, root_name: str = "Mindmap"):
         "theme": "creately"
     }
 
-# ==== Upload Handlers ====
-@router.post("/upload/{format}")
-async def upload_file(format: str, file: UploadFile = File(...)):
+# ==== File Upload Routes ====
+@router.post("/upload/doc")
+async def upload_doc(file: UploadFile = File(...)):
+    text = extractor.extract_text_from_upload_file(file)
+    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap["text"] = text
+    return mindmap
+
+@router.post("/upload/pdf")
+async def upload_pdf(file: UploadFile = File(...)):
+    text = extractor.extract_text_from_upload_file(file)
+    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap["text"] = text
+    return mindmap
+
+@router.post("/upload/ppt")
+async def upload_ppt(file: UploadFile = File(...)):
+    text = extractor.extract_text_from_upload_file(file)
+    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap["text"] = text
+    return mindmap
+
+@router.post("/upload/csv")
+async def upload_csv(file: UploadFile = File(...)):
+    text = extractor.extract_text_from_upload_file(file)
+    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap["text"] = text
+    return mindmap
+
+@router.post("/upload/excel")
+async def upload_excel(file: UploadFile = File(...)):
+    text = extractor.extract_text_from_upload_file(file)
+    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap["text"] = text
+    return mindmap
+
+@router.post("/upload/markdown")
+async def upload_markdown(file: UploadFile = File(...)):
     text = extractor.extract_text_from_upload_file(file)
     mindmap = generate_mindmap_chunks(text, file.filename)
     mindmap["text"] = text
@@ -71,56 +112,96 @@ async def upload_text(file: UploadFile = File(...)):
             "children": [{"text": f"Lỗi: {str(e)}"}]
         }
 
+# ==== Audio Upload ====
 @router.post("/upload/audio")
 async def upload_audio(file: UploadFile = File(...)):
     transcript = extractor.speech_to_text_from_upload_file(file)
-    mindmap = generate_mindmap_chunks(transcript, file.filename)
-    mindmap["transcript"] = transcript
-    return mindmap
+    try:
+        mindmap = generate_mindmap_chunks(transcript, file.filename)
+        mindmap["transcript"] = transcript
+        return mindmap
+    except Exception as e:
+        return {
+            "transcript": transcript,
+            "root": "Không tạo được sơ đồ",
+            "children": [{"text": f"Lỗi: {str(e)}"}]
+        }
 
+# ==== Video Upload ====
 @router.post("/upload/video")
 async def upload_video(file: UploadFile = File(...)):
     transcript = extractor.speech_to_text_from_video_file(file)
-    mindmap = generate_mindmap_chunks(transcript, file.filename)
-    mindmap["transcript"] = transcript
-    return mindmap
+    try:
+        mindmap = generate_mindmap_chunks(transcript, file.filename)
+        mindmap["transcript"] = transcript
+        return mindmap
+    except Exception as e:
+        return {
+            "transcript": transcript,
+            "root": "Không tạo được sơ đồ",
+            "children": [{"text": f"Lỗi: {str(e)}"}]
+        }
 
-# ==== URL Handlers ====
+# ==== URL-based Input ====
 @router.post("/url/youtube")
 async def youtube_auto(req: UrlRequest):
     text = extractor.extract_youtube_transcript_or_whisper(req.url)
-    mindmap = generate_mindmap_chunks(text, "YouTube")
-    return mindmap
-
-@router.post("/url/web")
-async def web_auto(req: UrlRequest):
-    text = extractor.extract_text_from_url(req.url)
-    mindmap = generate_mindmap_chunks(text, "Website")
-    return mindmap
-
-# ==== Tạo mindmap từ văn bản đơn lẻ ====
-@router.post("/mindmap/text")
-async def generate_mindmap(req: TextRequest):
-    return generate_mindmap_chunks(req.text)
-
-# ==== MindMap Vạn Năng (Hỏi chủ đề bất kỳ) ====
-@router.post("/ask")
-async def ask_mindmap(req: AskRequest):
     try:
-        full_prompt = req.prompt
-        if req.search_on_web:
-            web_info = await search_web(req.prompt)
-            full_prompt += f"\n\nThông tin từ web:\n{web_info}"
-
-        return create_mindmap_from_text(full_prompt)
-
+        return generate_mindmap_chunks(text, "YouTube")
     except Exception as e:
         return {
             "root": "Không tạo được sơ đồ",
             "children": [{"text": f"Lỗi: {str(e)}"}]
         }
 
-# ==== Mindmap từ 1 node cụ thể trong nội dung đã extract ====
+@router.post("/url/web")
+async def web_content(req: UrlRequest):
+    text = extractor.extract_text_from_url(req.url)
+    try:
+        return generate_mindmap_chunks(text, "Website")
+    except Exception as e:
+        return {
+            "root": "Không tạo được sơ đồ",
+            "children": [{"text": f"Lỗi: {str(e)}"}]
+        }
+
+# ==== Raw Text Mindmap ====
+@router.post("/mindmap/text")
+async def generate_mindmap(req: TextRequest):
+    try:
+        return generate_mindmap_chunks(req.text)
+    except Exception as e:
+        return {
+            "root": "Không tạo được sơ đồ",
+            "children": [{"text": f"Lỗi: {str(e)}"}]
+        }
+
+# ==== Summarization Endpoints ====
+@router.post("/summarize")
+async def summarize_text(req: TextRequest):
+    summary = extractor.summarize_text_with_gpt(req.text)
+    return {"summary": summary}
+
+@router.post("/summarize/web")
+async def summarize_web(req: UrlRequest):
+    summary = extractor.summarize_webpage(req.url)
+    return {"summary": summary}
+
+# ==== Mindmap by Prompt ====
+@router.post("/ask")
+async def ask_mindmap(req: AskRequest):
+    try:
+        prompt = req.prompt
+        if req.search_on_web:
+            web_info = await search_web(prompt)
+            prompt += f"\n\nThông tin từ web: {web_info}"
+        return create_mindmap_from_text(prompt)
+    except Exception as e:
+        return {
+            "root": "Không tạo được sơ đồ",
+            "children": [{"text": f"Lỗi: {str(e)}"}]
+        }
+
 @router.post("/subtopic")
 async def subtopic_mindmap(req: SubtopicRequest):
     try:
@@ -144,14 +225,3 @@ async def subtopic_mindmap(req: SubtopicRequest):
             "root": "Không tạo được sơ đồ",
             "children": [{"text": f"Lỗi: {str(e)}"}]
         }
-
-# ==== Tóm tắt nội dung ====
-@router.post("/summarize")
-async def summarize_text(req: TextRequest):
-    summary = extractor.summarize_text_with_gpt(req.text)
-    return {"summary": summary}
-
-@router.post("/summarize/web")
-async def summarize_web(req: UrlRequest):
-    summary = extractor.summarize_webpage(req.url)
-    return {"summary": summary}
