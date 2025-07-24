@@ -29,5 +29,9 @@ pymupdf
 docx2txt
 unstructured
 networkx
+<<<<<<< Updated upstream
+msoffcrypto
+>>>>>>> Stashed changes
+=======
 msoffcrypto
 >>>>>>> Stashed changes
