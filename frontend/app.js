@@ -422,14 +422,33 @@ window.zoomFit = function () {
   }, 100);
 };
 
-window.exportMindmap = function () {
+window.exportMindmap = async function () {
   if (!currentMindmap) return alert("Chưa có sơ đồ để xuất!");
+
   const mindData = currentMindmap.get_data("node_tree");
-  const blob = new Blob([JSON.stringify(mindData, null, 2)], { type: "application/json" });
+  const tree = mindData.data;
+
+  function flattenTreeToText(node, level = 0) {
+    let text = `${'  '.repeat(level)}• ${node.topic}\n`;
+    if (node.children) {
+      for (const child of node.children) {
+        text += flattenTreeToText(child, level + 1);
+      }
+    }
+    return text;
+  }
+
+  const textContent = flattenTreeToText(tree);
+
+  const header = "MindMap\n\n";
+  const blob = new Blob([header + textContent], {
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  });
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "mindmap.json";
+  a.download = "mindmap.doc";
   a.click();
   URL.revokeObjectURL(url);
 };
