@@ -1,24 +1,27 @@
 # Base image
-FROM python:3.12-slim
+FROM python:3.10-slim
 
-# Set working directory
+# Cài đặt thư viện hệ thống cần thiết
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    libreoffice \
+    tesseract-ocr \
+    poppler-utils \
+    curl \
+    && apt-get clean
+
+# Tạo thư mục làm việc
 WORKDIR /app
 
-# Copy dependency file
-COPY requirements.txt .
-
-# Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy source code
+# Copy tất cả mã nguồn
 COPY . .
 
-# Expose port (tuỳ theo app bạn chạy cổng nào, ví dụ FastAPI là 8000)
-EXPOSE 8000
+# Cài thư viện Python
+RUN pip install --upgrade pip \
+ && pip install -r requirements.txt
 
-# Command to run app (sửa theo app bạn dùng)
-# Nếu là Flask:
-# CMD ["flask", "run", "--host=0.0.0.0", "--port=8000"]
+# Chạy script patch đường dẫn extractor.py
+RUN python prepatch.py
 
-# Nếu là FastAPI:
-CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Bật API FastAPI
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "7860"]
