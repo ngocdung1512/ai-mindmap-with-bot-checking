@@ -25,3 +25,4 @@ unstructured
 networkx
 msoffcrypto-tool
 openpyxl
+python-pptx
