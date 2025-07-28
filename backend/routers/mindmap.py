@@ -28,27 +28,65 @@ class SubtopicRequest(BaseModel):
 MAX_CHUNK_CHAR = 3000  # ~1500 tokens
 
 # ==== Shared Utility ====
-def generate_mindmap_chunks(text: str, root_name: str = "Mindmap"):
-    chunks = textwrap.wrap(text, width=MAX_CHUNK_CHAR)
-    mindmap_children = []
+# def generate_mindmap_chunks(text: str, root_name: str = "Mindmap"):
+#     chunks = textwrap.wrap(text, width=MAX_CHUNK_CHAR)
+#     mindmap_children = []
 
-    for i, chunk in enumerate(chunks):
+#     for i, chunk in enumerate(chunks):
+#         try:
+#             sub_map = create_mindmap_from_text(chunk)
+#             if (
+#                 sub_map.get("children")
+#                 and not (
+#                     len(sub_map["children"]) == 1 and
+#                     sub_map["children"][0].get("text") == "GPT trả về sai định dạng JSON"
+#                 )
+#             ):
+#                 mindmap_children.append({
+#                     "text": f"Phần {i+1}",
+#                     "children": sub_map["children"]
+#                 })
+#         except Exception:
+#             continue
+
+#     return {
+#         "root": root_name,
+#         "children": mindmap_children,
+#         "theme": "creately"
+#     }
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+
+async def generate_mindmap_chunks(text: str, root_name: str = "Mindmap"):
+    chunks = textwrap.wrap(text, width=MAX_CHUNK_CHAR)
+    
+    # Xử lý song song
+    async def process_chunk(i, chunk):
         try:
-            sub_map = create_mindmap_from_text(chunk)
-            if (
-                sub_map.get("children")
-                and not (
-                    len(sub_map["children"]) == 1 and
-                    sub_map["children"][0].get("text") == "GPT trả về sai định dạng JSON"
+            # Chuyển sang async nếu có thể, hoặc dùng executor
+            loop = asyncio.get_event_loop()
+            with ThreadPoolExecutor() as executor:
+                sub_map = await loop.run_in_executor(
+                    executor, create_mindmap_from_text, chunk
                 )
-            ):
-                mindmap_children.append({
+            
+            if (sub_map.get("children") and 
+                not (len(sub_map["children"]) == 1 and
+                     sub_map["children"][0].get("text") == "GPT trả về sai định dạng JSON")):
+                return {
                     "text": f"Phần {i+1}",
                     "children": sub_map["children"]
-                })
+                }
         except Exception:
-            continue
-
+            return None
+    
+    # Chạy song song tất cả chunks
+    tasks = [process_chunk(i, chunk) for i, chunk in enumerate(chunks)]
+    results = await asyncio.gather(*tasks)
+    
+    # Lọc kết quả hợp lệ
+    mindmap_children = [r for r in results if r is not None]
+    
     return {
         "root": root_name,
         "children": mindmap_children,
@@ -59,42 +97,42 @@ def generate_mindmap_chunks(text: str, root_name: str = "Mindmap"):
 @router.post("/upload/doc")
 async def upload_doc(file: UploadFile = File(...)):
     text = extractor.extract_text_from_upload_file(file)
-    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap = await generate_mindmap_chunks(text, file.filename)
     mindmap["text"] = text
     return mindmap
 
 @router.post("/upload/pdf")
 async def upload_pdf(file: UploadFile = File(...)):
     text = extractor.extract_text_from_upload_file(file)
-    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap = await generate_mindmap_chunks(text, file.filename)
     mindmap["text"] = text
     return mindmap
 
 @router.post("/upload/ppt")
 async def upload_ppt(file: UploadFile = File(...)):
     text = extractor.extract_text_from_upload_file(file)
-    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap = await generate_mindmap_chunks(text, file.filename)
     mindmap["text"] = text
     return mindmap
 
 @router.post("/upload/csv")
 async def upload_csv(file: UploadFile = File(...)):
     text = extractor.extract_text_from_upload_file(file)
-    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap = await generate_mindmap_chunks(text, file.filename)
     mindmap["text"] = text
     return mindmap
 
 @router.post("/upload/excel")
 async def upload_excel(file: UploadFile = File(...)):
     text = extractor.extract_text_from_upload_file(file)
-    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap = await generate_mindmap_chunks(text, file.filename)
     mindmap["text"] = text
     return mindmap
 
 @router.post("/upload/markdown")
 async def upload_markdown(file: UploadFile = File(...)):
     text = extractor.extract_text_from_upload_file(file)
-    mindmap = generate_mindmap_chunks(text, file.filename)
+    mindmap = await generate_mindmap_chunks(text, file.filename)
     mindmap["text"] = text
     return mindmap
 
@@ -103,7 +141,7 @@ async def upload_text(file: UploadFile = File(...)):
     try:
         content = await file.read()
         text = content.decode("utf-8")
-        mindmap = generate_mindmap_chunks(text, file.filename)
+        mindmap = await generate_mindmap_chunks(text, file.filename)
         mindmap["text"] = text
         return mindmap
     except Exception as e:
@@ -117,7 +155,7 @@ async def upload_text(file: UploadFile = File(...)):
 async def upload_audio(file: UploadFile = File(...)):
     transcript = extractor.speech_to_text_from_upload_file(file)
     try:
-        mindmap = generate_mindmap_chunks(transcript, file.filename)
+        mindmap = await generate_mindmap_chunks(transcript, file.filename)
         mindmap["transcript"] = transcript
         return mindmap
     except Exception as e:
@@ -132,7 +170,7 @@ async def upload_audio(file: UploadFile = File(...)):
 async def upload_video(file: UploadFile = File(...)):
     transcript = extractor.speech_to_text_from_video_file(file)
     try:
-        mindmap = generate_mindmap_chunks(transcript, file.filename)
+        mindmap = await generate_mindmap_chunks(transcript, file.filename)
         mindmap["transcript"] = transcript
         return mindmap
     except Exception as e:
@@ -147,7 +185,7 @@ async def upload_video(file: UploadFile = File(...)):
 async def youtube_auto(req: UrlRequest):
     text = extractor.extract_youtube_transcript_or_whisper(req.url)
     try:
-        return generate_mindmap_chunks(text, "YouTube")
+        return await generate_mindmap_chunks(text, "YouTube")
     except Exception as e:
         return {
             "root": "Không tạo được sơ đồ",
@@ -158,7 +196,7 @@ async def youtube_auto(req: UrlRequest):
 async def web_content(req: UrlRequest):
     text = extractor.extract_text_from_url(req.url)
     try:
-        return generate_mindmap_chunks(text, "Website")
+        return await generate_mindmap_chunks(text, "Website")
     except Exception as e:
         return {
             "root": "Không tạo được sơ đồ",
@@ -169,7 +207,7 @@ async def web_content(req: UrlRequest):
 @router.post("/mindmap/text")
 async def generate_mindmap(req: TextRequest):
     try:
-        return generate_mindmap_chunks(req.text)
+        return await generate_mindmap_chunks(req.text)
     except Exception as e:
         return {
             "root": "Không tạo được sơ đồ",
