@@ -5,8 +5,10 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from openai import OpenAI
+from starlette.middleware.sessions import SessionMiddleware
 
 from backend.routers import mindmap
+from backend.routers import auth
 
 # 🔧 Load biến môi trường từ .env
 load_dotenv()
@@ -18,6 +20,10 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# 🔐 Session middleware (dùng cho OAuth)
+SESSION_SECRET = os.getenv("SESSION_SECRET", "change_this_in_env")
+app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET, max_age=60 * 60 * 24)
+
 # 📁 Mount frontend & static folder
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 frontend_dir = os.path.join(base_dir, "frontend")
@@ -27,11 +33,17 @@ app.mount("/static", StaticFiles(directory=frontend_dir), name="static")
 
 # 📦 Mount router xử lý mindmap
 app.include_router(mindmap.router, prefix="/api/mindmap")
+app.include_router(auth.router, prefix="/api/auth", tags=["auth"]) 
 
 # 🌐 Trả về giao diện chính
 @app.get("/")
 async def serve_index():
     return FileResponse(os.path.join(frontend_dir, "index.html"))
+
+# 🌐 Trang đăng nhập nhanh
+@app.get("/login")
+async def serve_login():
+    return FileResponse(os.path.join(frontend_dir, "login.html"))
 
 # ✅ Kiểm tra nếu prompt yêu cầu thông tin thời gian thực
 def needs_web_search(prompt: str) -> bool:
@@ -109,4 +121,4 @@ async def chatbot(req: Request):
 # 🔧 Chạy thủ công bằng Python trực tiếp
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("backend.main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("backend.main:app", host="127.0.0.1", port=8014, reload=True)
