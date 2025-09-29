@@ -1,0 +1,66 @@
+{
+  "meta": {"name": "Kỹ năng học tập", "author": "you", "version": "3.0"},
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Kỹ năng học tập",
+    "expanded": true,
+    "children": [
+      {
+        "id": "note",
+        "topic": "Ghi chép",
+        "expanded": true,
+        "children": [
+          {"id": "note_cornell", "topic": "Cornell"},
+          {"id": "note_map", "topic": "Mindmap"},
+          {"id": "note_outline", "topic": "Outline"},
+          {"id": "note_digital", "topic": "Digital note (Notion/Obsidian)"},
+          {"id": "note_rev", "topic": "Chu kỳ ôn (1-3-7 ngày)"}
+        ]
+      },
+      {
+        "id": "read",
+        "topic": "Đọc hiểu",
+        "children": [
+          {"id": "read_sq3r", "topic": "SQ3R"},
+          {"id": "read_skim", "topic": "Skim/Scan"},
+          {
+            "id": "read_annot",
+            "topic": "Annotate",
+            "children": [
+              {"id": "ann_highlight", "topic": "Highlight có chủ đích"},
+              {"id": "ann_margin", "topic": "Ghi chú lề ngắn gọn"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "memory",
+        "topic": "Ghi nhớ",
+        "children": [
+          {"id": "mem_spaced", "topic": "Spaced repetition"},
+          {"id": "mem_active", "topic": "Active recall"},
+          {"id": "mem_story", "topic": "Story/Method of loci"},
+          {
+            "id": "mem_combo",
+            "topic": "Kết hợp",
+            "children": [
+              {"id": "combo_card", "topic": "Flashcards → Quiz"},
+              {"id": "combo_teach", "topic": "Giải thích lại cho người khác"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exam",
+        "topic": "Ôn thi",
+        "children": [
+          {"id": "ex_old", "topic": "Làm đề cũ"},
+          {"id": "ex_timing", "topic": "Luyện thời gian"},
+          {"id": "ex_check", "topic": "Checklist kiến thức"},
+          {"id": "ex_group", "topic": "Ôn nhóm"}
+        ]
+      }
+    ]
+  }
+}

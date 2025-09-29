@@ -1,0 +1,64 @@
+{
+  "meta": { "name": "Business Processes", "author": "you", "version": "3.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Processes",
+    "expanded": true,
+    "children": [
+      {
+        "id": "finance",
+        "topic": "Finance",
+        "expanded": true,
+        "children": [
+          {
+            "id": "budget",
+            "topic": "Budgeting",
+            "children": [
+              { "id": "bd_cycle", "topic": "Annual cycle" },
+              { "id": "bd_variance", "topic": "Variance analysis" }
+            ]
+          },
+          { "id": "expense", "topic": "Expense Tracking" },
+          { "id": "forecast", "topic": "Forecasting (rolling)" },
+          { "id": "ap_ar", "topic": "AP/AR" }
+        ]
+      },
+      {
+        "id": "hr",
+        "topic": "HR",
+        "children": [
+          { "id": "recruit", "topic": "Recruiting" },
+          { "id": "onboard", "topic": "Onboarding" },
+          { "id": "review", "topic": "Performance Reviews" }
+        ]
+      },
+      {
+        "id": "it",
+        "topic": "IT",
+        "children": [
+          { "id": "support", "topic": "Support/Helpdesk" },
+          { "id": "assets", "topic": "Asset Mgmt" },
+          { "id": "security", "topic": "Security (IAM)" }
+        ]
+      },
+      {
+        "id": "ops",
+        "topic": "Operations",
+        "expanded": true,
+        "children": [
+          { "id": "supply", "topic": "Supply Chain" },
+          { "id": "inventory", "topic": "Inventory" },
+          {
+            "id": "logistics",
+            "topic": "Logistics",
+            "children": [
+              { "id": "ship", "topic": "Shipping" },
+              { "id": "returns", "topic": "Returns/Reverse" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

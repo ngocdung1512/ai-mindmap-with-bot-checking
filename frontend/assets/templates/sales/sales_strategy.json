@@ -1,0 +1,67 @@
+{
+  "meta": { "name": "Sales Strategy (long)", "author": "you", "version": "4.1" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Sales Strategy",
+    "expanded": true,
+    "children": [
+      {
+        "id": "seg",
+        "topic": "Segmentation",
+        "children": [
+          { "id": "icp", "topic": "ICP/Personas" },
+          { "id": "vert", "topic": "Verticals" },
+          { "id": "geo", "topic": "Geo/Size" }
+        ]
+      },
+      {
+        "id": "gtm",
+        "topic": "Go-To-Market",
+        "expanded": true,
+        "children": [
+          { "id": "plg", "topic": "PLG" },
+          { "id": "slg", "topic": "SLG/ELG" },
+          {
+            "id": "chan",
+            "topic": "Channels",
+            "children": [
+              { "id": "reseller", "topic": "Resellers/MSPs" },
+              { "id": "market", "topic": "Marketplaces" },
+              { "id": "alli", "topic": "Alliances" }
+            ]
+          },
+          { "id": "abm", "topic": "ABM (1:1/1:few/1:many)" }
+        ]
+      },
+      {
+        "id": "pricing",
+        "topic": "Pricing",
+        "children": [
+          { "id": "tiers", "topic": "Tiers" },
+          { "id": "billing", "topic": "Billing/Contracts" },
+          { "id": "discount", "topic": "Discount policy" }
+        ]
+      },
+      {
+        "id": "enable",
+        "topic": "Enablement",
+        "children": [
+          { "id": "play", "topic": "Plays" },
+          { "id": "battle", "topic": "Battlecards" },
+          { "id": "train", "topic": "Training/Certs" }
+        ]
+      },
+      {
+        "id": "metrics",
+        "topic": "Metrics",
+        "children": [
+          { "id": "win", "topic": "Win rate" },
+          { "id": "cycle", "topic": "Cycle length" },
+          { "id": "attain", "topic": "Quota attainment" },
+          { "id": "nrr", "topic": "NRR/GRR" }
+        ]
+      }
+    ]
+  }
+}

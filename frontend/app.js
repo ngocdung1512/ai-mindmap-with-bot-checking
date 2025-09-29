@@ -23,6 +23,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".sidebar-section li").forEach(item => {
     item.addEventListener("click", () => {
       const format = item.classList[0];
+      
+      // Handle WriteBot navigation
+      if (format === 'writebot') {
+        window.location.href = '/writebot';
+        return;
+      }
+      
       openInputForm(format);
 
       // Ẩn nút "MindMap Vạn Năng" nếu người dùng chọn định dạng khác

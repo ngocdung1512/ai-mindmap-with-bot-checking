@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WriteBot - AI Writing Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    /* Quillbot-inspired design */
+    body { 
+      margin: 0; 
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
+      background: #f7f8fa; 
+    }
+    
+    .container { 
+      display: flex; 
+      min-height: 100vh; 
+    }
+    
+    .sidebar { 
+      width: 240px; 
+      background: #ffffff; 
+      border-right: 1px solid #e5e7eb; 
+      padding: 16px; 
+      box-sizing: border-box; 
+    }
+    
+    .sidebar h2 { 
+      margin: 0 0 12px; 
+      font-size: 18px; 
+      color: #111827;
+    }
+    
+    .nav { 
+      display: grid; 
+      gap: 8px; 
+    }
+    
+    .nav a { 
+      text-decoration: none; 
+      color: #111827; 
+      padding: 10px 12px; 
+      border-radius: 8px; 
+      display: block; 
+      background: #f3f4f6; 
+      transition: all 0.2s;
+    }
+    
+    .nav a:hover { 
+      background: #e5e7eb; 
+    }
+    
+    .nav a.active { 
+      background: #065f46; 
+      color: #fff; 
+    }
+
+    .main { 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+    }
+    
+    .topbar { 
+      height: 56px; 
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+      padding: 0 16px; 
+      background: #ffffff; 
+      border-bottom: 1px solid #e5e7eb; 
+    }
+    
+    .tool-tabs { 
+      display: flex; 
+      gap: 8px; 
+    }
+    
+    .tool-tab { 
+      padding: 8px 16px; 
+      border-radius: 999px; 
+      border: 1px solid #e5e7eb; 
+      background: #fff; 
+      cursor: pointer; 
+      font-size: 14px; 
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .tool-tab:hover { 
+      background: #f3f4f6; 
+    }
+    
+    .tool-tab.active { 
+      background: #065f46; 
+      color: #fff; 
+      border-color: #065f46; 
+    }
+    
+    .tool-tabs-container { 
+      padding: 16px; 
+      background: #fff; 
+      border-top: 1px solid #e5e7eb; 
+    }
+    
+    .tool-tabs-container .tool-tabs { 
+      display: flex; 
+      gap: 8px; 
+      justify-content: center; 
+    }
+
+    .mode-tabs { 
+      display: flex; 
+      gap: 8px; 
+      margin-left: 20px; 
+    }
+    
+    .mode-tab { 
+      padding: 6px 12px; 
+      border-radius: 999px; 
+      border: 1px solid #e5e7eb; 
+      background: #fff; 
+      cursor: pointer; 
+      font-size: 13px; 
+      transition: all 0.2s;
+    }
+    
+    .mode-tab:hover { 
+      background: #f3f4f6; 
+    }
+    
+    .mode-tab.active { 
+      background: #111827; 
+      color: #fff; 
+      border-color: #111827; 
+    }
+
+    .controls { 
+      margin-left: auto; 
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+    }
+    
+    .slider-container { 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+    }
+    
+    .slider { 
+      width: 120px; 
+    }
+    
+    .language-select { 
+      padding: 6px 10px; 
+      border: 1px solid #e5e7eb; 
+      border-radius: 6px; 
+      background: #fff; 
+      font-size: 13px; 
+    }
+    
+    .language-controls { 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+    }
+    
+    .action-btn { 
+      padding: 10px 16px; 
+      background: #065f46; 
+      color: #fff; 
+      border: none; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .action-btn:hover { 
+      background: #047857; 
+    }
+    
+    .action-btn:disabled { 
+      background: #9ca3af; 
+      cursor: not-allowed; 
+    }
+
+    .panes { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 12px; 
+      padding: 12px; 
+    }
+    
+    .pane { 
+      background: #ffffff; 
+      border: 1px solid #e5e7eb; 
+      border-radius: 12px; 
+      padding: 16px; 
+      display: flex; 
+      flex-direction: column; 
+      min-height: 400px;
+      max-height: 80vh;
+      overflow: hidden;
+    }
+    
+    .pane h3 { 
+      margin: 0 0 12px; 
+      font-size: 14px; 
+      color: #6b7280; 
+      font-weight: 500;
+    }
+    
+    textarea, .output { 
+      width: 100%; 
+      border: none; 
+      outline: none; 
+      resize: none; 
+      font: 14px/1.6 Inter, system-ui, sans-serif; 
+      color: #111827; 
+      background: transparent;
+      overflow-y: auto;
+    }
+    
+    textarea { 
+      min-height: 300px;
+      flex: 1;
+      max-height: calc(80vh - 120px);
+    }
+    
+    textarea::placeholder { 
+      color: #9ca3af; 
+    }
+    
+    .output { 
+      white-space: pre-wrap; 
+      min-height: 300px;
+      flex: 1;
+      max-height: calc(80vh - 120px);
+    }
+    
+    .pane-footer { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      margin-top: 12px; 
+      padding-top: 12px; 
+      border-top: 1px solid #f3f4f6; 
+    }
+    
+    .stats { 
+      color: #6b7280; 
+      font-size: 13px; 
+    }
+    
+    .pane-actions { 
+      display: flex; 
+      gap: 8px; 
+    }
+    
+    .btn { 
+      padding: 8px 12px; 
+      background: #f3f4f6; 
+      color: #111827; 
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      font-size: 13px; 
+      transition: all 0.2s;
+    }
+    
+    .btn:hover { 
+      background: #e5e7eb; 
+    }
+    
+    .btn.primary { 
+      background: #065f46; 
+      color: #fff; 
+    }
+    
+    .btn.primary:hover { 
+      background: #047857; 
+    }
+
+    /* Loading animation */
+    .loading { 
+      display: none; 
+      align-items: center; 
+      justify-content: center; 
+      padding: 20px; 
+    }
+    
+    .spinner { 
+      width: 20px; 
+      height: 20px; 
+      border: 2px solid #f3f4f6; 
+      border-top: 2px solid #065f46; 
+      border-radius: 50%; 
+      animation: spin 1s linear infinite; 
+    }
+    
+    @keyframes spin { 
+      0% { transform: rotate(0deg); } 
+      100% { transform: rotate(360deg); } 
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) { 
+      .sidebar { 
+        width: 200px; 
+      }
+      
+      .panes { 
+        grid-template-columns: 1fr; 
+      }
+      
+      .topbar { 
+        flex-wrap: wrap; 
+        height: auto; 
+        padding: 12px 16px; 
+      }
+      
+      .mode-tabs { 
+        margin-left: 0; 
+        margin-top: 8px; 
+      }
+      
+      .container {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+      }
+      
+      .pane {
+        min-height: 300px;
+        max-height: 70vh;
+      }
+      
+      textarea, .output {
+        min-height: 250px;
+        max-height: calc(70vh - 100px);
+      }
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Better scrollbar styling */
+    textarea::-webkit-scrollbar,
+    .output::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    textarea::-webkit-scrollbar-track,
+    .output::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    
+    textarea::-webkit-scrollbar-thumb,
+    .output::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    
+    textarea::-webkit-scrollbar-thumb:hover,
+    .output::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+    
+    /* Firefox scrollbar */
+    textarea,
+    .output {
+      scrollbar-width: thin;
+      scrollbar-color: #c1c1c1 #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Mindmapping AI</h2>
+      <div class="nav">
+        <a href="/">Trang chủ</a>
+        <a href="/templates">Templates</a>
+        <a href="/writebot" class="active">WriteBot</a>
+      </div>
+    </aside>
+    
+    <main class="main">
+      <div class="topbar">
+        <div class="mode-tabs" id="modeTabs">
+          <!-- Paraphrase modes -->
+          <button class="mode-tab active" data-mode="standard" data-tool="paraphrase">Chuẩn</button>
+          <button class="mode-tab" data-mode="fluency" data-tool="paraphrase">Trôi chảy</button>
+          <button class="mode-tab" data-mode="formal" data-tool="paraphrase">Trang trọng</button>
+          <button class="mode-tab" data-mode="academic" data-tool="paraphrase">Học thuật</button>
+          <button class="mode-tab" data-mode="simple" data-tool="paraphrase">Đơn giản</button>
+          <button class="mode-tab" data-mode="creative" data-tool="paraphrase">Sáng tạo</button>
+          <button class="mode-tab" data-mode="expand" data-tool="paraphrase">Mở rộng</button>
+          <button class="mode-tab" data-mode="shorten" data-tool="paraphrase">Rút gọn</button>
+          
+          <!-- Summarize modes -->
+          <button class="mode-tab" data-mode="paragraph" data-tool="summarize" style="display: none;">Đoạn văn</button>
+          <button class="mode-tab" data-mode="bullets" data-tool="summarize" style="display: none;">Gạch đầu dòng</button>
+          <button class="mode-tab" data-mode="custom" data-tool="summarize" style="display: none;">Tùy chỉnh</button>
+          
+          <!-- Translate modes -->
+          <button class="mode-tab" data-mode="neutral" data-tool="translate" style="display: none;">Trung tính</button>
+          <button class="mode-tab" data-mode="formal" data-tool="translate" style="display: none;">Trang trọng</button>
+          <button class="mode-tab" data-mode="casual" data-tool="translate" style="display: none;">Thân mật</button>
+        </div>
+        
+        <div class="controls">
+          <div class="slider-container" id="sliderContainer">
+            <span style="font-size: 13px; color: #6b7280;">Từ đồng nghĩa</span>
+            <input id="synonymsSlider" class="slider" type="range" min="0" max="4" value="2" />
+          </div>
+          
+          <div class="language-controls" id="languageControls" style="display: none;">
+            <label style="font-size: 13px; color: #6b7280;">Từ</label>
+            <select id="sourceLanguage" class="language-select">
+              <option value="auto">Tự động</option>
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">Tiếng Anh</option>
+              <option value="ja">Tiếng Nhật</option>
+              <option value="ko">Tiếng Hàn</option>
+              <option value="zh">Tiếng Trung</option>
+              <option value="fr">Tiếng Pháp</option>
+              <option value="de">Tiếng Đức</option>
+              <option value="es">Tiếng Tây Ban Nha</option>
+            </select>
+            <span style="font-size: 13px; color: #6b7280;">→</span>
+            <select id="targetLanguage" class="language-select">
+              <option value="vi">Tiếng Việt</option>
+              <option value="en" selected>Tiếng Anh</option>
+              <option value="ja">Tiếng Nhật</option>
+              <option value="ko">Tiếng Hàn</option>
+              <option value="zh">Tiếng Trung</option>
+              <option value="fr">Tiếng Pháp</option>
+              <option value="de">Tiếng Đức</option>
+              <option value="es">Tiếng Tây Ban Nha</option>
+            </select>
+          </div>
+          
+          <select id="languageSelect" class="language-select">
+            <option value="auto">Tự động</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">Tiếng Anh</option>
+          </select>
+          
+          <button id="actionBtn" class="action-btn">Viết lại</button>
+        </div>
+      </div>
+
+      <div class="panes">
+        <section class="pane">
+          <h3 id="inputTitle">Nhập văn bản</h3>
+          <textarea id="inputText" placeholder="Dán văn bản của bạn ở đây..."></textarea>
+          <div class="pane-footer">
+            <div class="stats" id="inputStats">0 câu • 0 từ</div>
+            <div class="pane-actions">
+              <button id="clearBtn" class="btn">Xóa</button>
+            </div>
+          </div>
+        </section>
+        
+        <section class="pane">
+          <h3 id="outputTitle">Kết quả</h3>
+          <div id="outputText" class="output"></div>
+          <div class="loading" id="loadingIndicator">
+            <div class="spinner"></div>
+          </div>
+          <div class="pane-footer">
+            <div></div>
+            <div class="pane-actions">
+              <button id="copyBtn" class="btn">Sao chép</button>
+              <button id="downloadBtn" class="btn">Tải xuống .txt</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Tool tabs moved below input area -->
+      <div class="tool-tabs-container">
+        <div class="tool-tabs" id="toolTabs">
+          <button class="tool-tab active" data-tool="paraphrase">Viết lại</button>
+          <button class="tool-tab" data-tool="summarize">Tóm tắt</button>
+          <button class="tool-tab" data-tool="translate">Dịch</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/writebot.js"></script>
+</body>
+</html>

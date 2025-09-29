@@ -1,0 +1,61 @@
+{
+  "meta": { "name": "Testing Frameworks", "author": "you", "version": "3.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Testing",
+    "expanded": true,
+    "children": [
+      {
+        "id": "pyramid",
+        "topic": "Test Pyramid",
+        "expanded": true,
+        "children": [
+          {
+            "id": "unit",
+            "topic": "Unit",
+            "children": [
+              { "id": "ut_py", "topic": "PyTest/JUnit" },
+              { "id": "ut_mock", "topic": "Mock/Stubs" }
+            ]
+          },
+          {
+            "id": "integration",
+            "topic": "Integration",
+            "children": [
+              { "id": "it_api", "topic": "API/Contract" },
+              { "id": "it_db", "topic": "DB/Testcontainers" }
+            ]
+          },
+          { "id": "e2e", "topic": "E2E (Cypress/Playwright)" }
+        ]
+      },
+      {
+        "id": "nonfunc",
+        "topic": "Non-functional",
+        "children": [
+          { "id": "load", "topic": "Load/Stress" },
+          { "id": "sec", "topic": "Security tests" },
+          { "id": "ux", "topic": "Accessibility/Usability" }
+        ]
+      },
+      {
+        "id": "strategy",
+        "topic": "Strategy",
+        "children": [
+          { "id": "shiftleft", "topic": "Shift-left" },
+          { "id": "coverage", "topic": "Coverage targets" },
+          { "id": "ci", "topic": "CI gating & flaky mgmt" }
+        ]
+      },
+      {
+        "id": "tooling",
+        "topic": "Tooling",
+        "children": [
+          { "id": "report", "topic": "Report/Allure" },
+          { "id": "parallel", "topic": "Parallel exec" }
+        ]
+      }
+    ]
+  }
+}

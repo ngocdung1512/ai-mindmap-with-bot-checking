@@ -1,0 +1,65 @@
+{
+  "meta": { "name": "Backend Services", "author": "you", "version": "3.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Backend",
+    "expanded": true,
+    "children": [
+      {
+        "id": "api",
+        "topic": "API Design",
+        "expanded": true,
+        "children": [
+          { "id": "rest", "topic": "REST (resource-first)" },
+          { "id": "graphql", "topic": "GraphQL (schema-first)" },
+          {
+            "id": "grpc",
+            "topic": "gRPC (IDL)",
+            "children": [
+              { "id": "grpc_stream", "topic": "Streaming" },
+              { "id": "grpc_gateway", "topic": "HTTP gateway" }
+            ]
+          },
+          { "id": "ver", "topic": "Versioning & deprecations" }
+        ]
+      },
+      {
+        "id": "data",
+        "topic": "Data Layer",
+        "children": [
+          { "id": "sql", "topic": "Relational (ACID)" },
+          { "id": "nosql", "topic": "NoSQL (KV/Doc)" },
+          { "id": "index", "topic": "Index & query plan" },
+          { "id": "cache", "topic": "Redis/Memcached" }
+        ]
+      },
+      {
+        "id": "auth",
+        "topic": "AuthN/Z",
+        "children": [
+          { "id": "oauth", "topic": "OAuth2/OIDC" },
+          { "id": "jwt", "topic": "JWT scopes/claims" },
+          { "id": "rbac", "topic": "RBAC/ABAC" }
+        ]
+      },
+      {
+        "id": "svc",
+        "topic": "Service Concerns",
+        "children": [
+          { "id": "resilience", "topic": "Resilience patterns" },
+          { "id": "rate", "topic": "Rate limit/Quota" },
+          { "id": "schema", "topic": "Schema migration" }
+        ]
+      },
+      {
+        "id": "perf",
+        "topic": "Performance",
+        "children": [
+          { "id": "pool", "topic": "Pool & connection mgmt" },
+          { "id": "batch", "topic": "Batching/Bulk ops" }
+        ]
+      }
+    ]
+  }
+}

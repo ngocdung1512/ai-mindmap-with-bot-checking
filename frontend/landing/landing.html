@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mindmap cho Giáo dục — Học nhanh, nhớ lâu</title>
+  <meta name="description" content="Mindmap AI giúp học sinh, sinh viên và giáo viên tóm tắt bài học, ghi nhớ nhanh và giảng dạy trực quan bằng sơ đồ tư duy."/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Story+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS + cache-busting -->
+  <link id="landing-css" rel="stylesheet" href="/static/landing/landing.css">
+  <script>
+    (function(){
+      var link = document.getElementById('landing-css');
+      link.href = link.href + (link.href.includes('?') ? '&' : '?') + 'v=' + Date.now();
+    })();
+  </script>
+
+  <link rel="icon" href="/static/assets/images/icon.gif" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="edu-header">
+    <div class="container header__inner">
+      <a href="/" class="brand" aria-label="Trang chủ Mindmap">
+        <div class="brand__logo" aria-hidden="true">
+          <i data-lucide="graduation-cap" class="icon-purple"></i>
+        </div>
+        <div class="brand__text">
+          <div class="brand__title">Mindmap cho Giáo dục</div>
+          <div class="brand__tag">Học nhanh • Nhớ lâu • Trình bày rõ ràng</div>
+        </div>
+      </a>
+
+      <nav id="mainNav" class="nav" aria-label="Điều hướng chính">
+        <a href="#loi-ich">Lợi ích</a>
+        <a href="#ung-dung">Ứng dụng</a>
+        <a href="#cach-hoat-dong">Cách hoạt động</a>
+        <a href="#demo">Tổng kết</a>
+        <a href="/templates" class="btn btn--sm btn--ghost">
+          <i data-lucide="library" class="icon-blue"></i><span>Mẫu sơ đồ</span>
+        </a>
+        <a href="/app" class="btn btn--sm btn--primary">
+          <i data-lucide="play" class="icon-white"></i><span>Mở ứng dụng</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="section hero">
+    <div class="container grid grid--2 hero-grid">
+      <div class="hero__text">
+        <span class="badge">
+          <i data-lucide="sparkles" class="icon-yellow"></i>
+          <span>Công cụ sơ đồ tư duy cho người học hiện đại</span>
+        </span>
+        <h1>Biến bài học dài thành <span class="text-gradient">Mindmap dễ hiểu</span></h1>
+        <p class="lead">Mindmap AI giúp học sinh, sinh viên và giáo viên hệ thống hoá kiến thức, ghi nhớ trọng tâm và trình bày mạch lạc chỉ trong vài phút.</p>
+        <div class="actions">
+          <a href="/app" class="btn btn--primary">
+            <i data-lucide="rocket" class="icon-white"></i><span>Bắt đầu học bằng sơ đồ</span>
+          </a>
+          <a href="/templates" class="btn">
+            <i data-lucide="book-open" class="icon-blue"></i><span>Xem mẫu học tập</span>
+          </a>
+        </div>
+        <p class="note">Không cần kỹ thuật. Nhập tài liệu hoặc chủ đề — phần còn lại để AI lo.</p>
+      </div>
+
+      <figure class="card illus hero-illus">
+        <img src="/static/assets/images/picture.jpg" alt="Minh hoạ sơ đồ tư duy giáo dục" />
+        <figcaption></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Lợi ích -->
+  <section id="loi-ich" class="section">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <span class="kicker">VÌ SAO NÊN DÙNG MINDMAP?</span>
+        <h2>Tập trung vào kiến thức — sơ đồ hoá phần còn lại</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card feature">
+          <div class="chip"><i data-lucide="stars" class="icon-orange"></i></div>
+          <h3>Dễ hiểu ngay</h3>
+          <p>Biến bài giảng dài thành sơ đồ ngắn gọn, hiển thị mối liên hệ giữa các ý chính — phụ.</p>
+        </div>
+        <div class="card feature">
+          <div class="chip"><i data-lucide="brain" class="icon-green"></i></div>
+          <h3>Nhớ lâu hơn</h3>
+          <p>Kích hoạt trí nhớ hình ảnh và không gian, giúp ôn tập nhanh trước bài kiểm tra.</p>
+        </div>
+        <div class="card feature">
+          <div class="chip"><i data-lucide="presentation" class="icon-blue"></i></div>
+          <h3>Giảng dạy trực quan</h3>
+          <p>Soạn bài, trình chiếu và giao bài tập sơ đồ cho học sinh.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ứng dụng -->
+  <section id="ung-dung" class="section section--alt">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <span class="kicker">ỨNG DỤNG TRONG LỚP HỌC</span>
+        <h2>Hỗ trợ nhiều vai trò học tập</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card usecase">
+          <h3><i data-lucide="user-round" class="icon-green"></i> Học sinh / Sinh viên</h3>
+          <ul class="bullets">
+            <li>Ôn thi theo mindmap chương — bài</li>
+            <li>Tóm tắt sách giáo khoa, tài liệu PDF</li>
+            <li>Lập kế hoạch học kỳ, đề cương môn</li>
+          </ul>
+        </div>
+        <div class="card usecase">
+          <h3><i data-lucide="school" class="icon-purple"></i> Giáo viên</h3>
+          <ul class="bullets">
+            <li>Soạn giáo án dạng sơ đồ</li>
+            <li>Trình bày bài giảng sinh động</li>
+            <li>Giao bài tập mindmap theo chủ đề</li>
+          </ul>
+        </div>
+        <div class="card usecase">
+          <h3><i data-lucide="lightbulb" class="icon-yellow"></i> Tự học & Nghiên cứu</h3>
+          <ul class="bullets">
+            <li>Hệ thống hoá kiến thức mới</li>
+            <li>Ghi chú từ YouTube, website</li>
+            <li>Chia sẻ & cộng tác dễ dàng</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cách hoạt động -->
+  <section id="cach-hoat-dong" class="section">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <span class="kicker">CHỈ 3 BƯỚC</span>
+        <h2>Cách Mindmap AI hỗ trợ việc học</h2>
+      </div>
+      <div class="grid grid--3 steps">
+        <div class="card step">
+          <div class="step__num"><i data-lucide="file-text" class="icon-sky"></i></div>
+          <h3>Nhập tài liệu</h3>
+          <p>Chọn PDF/Word, link YouTube/Website, hoặc nhập văn bản chủ đề bạn muốn học.</p>
+        </div>
+        <div class="card step">
+          <div class="step__num"><i data-lucide="sparkles" class="icon-pink"></i></div>
+          <h3>AI tóm tắt & cấu trúc</h3>
+          <p>Hệ thống phân tích nội dung, đề xuất các nhánh chính — phụ theo mạch logic.</p>
+        </div>
+        <div class="card step">
+          <div class="step__num"><i data-lucide="workflow" class="icon-orange"></i></div>
+          <h3>Nhận sơ đồ tư duy</h3>
+          <p>Sửa nhanh, đổi bố cục, xuất PNG/PDF/JSON để chia sẻ hoặc in ra học tập.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="section section--alt">
+    <div class="container">
+      <div class="mm-demo">
+        <div class="kicker">CHECK OUR</div>
+
+        <div class="mm-demo__titles">
+          <h3 class="mm-demo__h1">Các loại sơ đồ tư duy</h3>
+          <h3 class="mm-demo__h2">Feedback</h3>
+        </div>
+
+        <div class="mm-demo__nav">
+          <nav class="mm-tabs" id="mm-tabs">
+            <button class="mm-tab active" type="button">Mind Map Chart</button>
+            <button class="mm-tab" type="button">Mind Mapping</button>
+            <button class="mm-tab" type="button">Mind Map Diagrams</button>
+            <button class="mm-tab" type="button">Brainstorming With Mind Mapping</button>
+          </nav>
+          <div class="mm-sub">What Are They <span>Saying About Us</span></div>
+        </div>
+
+        <div class="mm-demo__panes">
+          <!-- LEFT -->
+          <section class="mm-left">
+            <div class="mm-view" id="mmViewport">
+              <div class="mm-track" id="mmTrack">
+                <div class="mm-slide"><img src="/static/assets/images/mind1.jpg" alt="Mindmap 1"></div>
+                <div class="mm-slide"><img src="/static/assets/images/mind2.jpg" alt="Mindmap 2"></div>
+                <div class="mm-slide"><img src="/static/assets/images/mind3.jpg" alt="Mindmap 3"></div>
+                <div class="mm-slide"><img src="/static/assets/images/mind4.jpg" alt="Mindmap 4"></div>
+                <div class="mm-slide"><img src="/static/assets/images/mind5.jpg" alt="Mindmap 5"></div>
+                <div class="mm-slide"><img src="/static/assets/images/mind6.jpg" alt="Mindmap 6"></div>
+              </div>
+              <button class="mm-ar left" id="mmPrev" aria-label="Ảnh trước">‹</button>
+              <button class="mm-ar right" id="mmNext" aria-label="Ảnh sau">›</button>
+            </div>
+            <div class="mm-dots" id="mmDots"></div>
+          </section>
+
+          <!-- RIGHT -->
+          <aside class="mm-right">
+            <div class="mm-view" id="mmViewportFb">
+              <div class="mm-track" id="mmTrackFb">
+                <article class="mm-card">
+                  <img class="av" src="/static/assets/images/testimonials/oggy.jpg" alt="Rachel Chen">
+                  <div class="stars">★★★★★</div>
+                  <blockquote>“Hỗ trợ cực kì hiệu quả trong công tác giảng dạy cũng như truyền đạt tổng quan nội dung cho học sinh.”</blockquote>
+                  <h3>Hoàng Ngọc Dũng</h3><p class="role">AI Engineer</p>
+                </article>
+                <article class="mm-card">
+                  <img class="av" src="/static/assets/images/testimonials/jack.jpg" alt="Jessica Martinez">
+                  <div class="stars">★★★★★</div>
+                  <blockquote>“Công cụ hữu ích giúp học sinh, sinh viên có thể đúc kết và tóm tắt toàn bộ kiến thức bài giảng.”</blockquote>
+                  <h3>Ngô Đình Luân</h3><p class="role">AI Engineer</p>
+                </article>
+                <article class="mm-card">
+                  <img class="av" src="/static/assets/images/testimonials/bob.jpg" alt="David Rodriguez">
+                  <div class="stars">★★★★★</div>
+                  <blockquote>“Giúp người dùng có thể nắm được sơ lược nội dung bài học mà không cần tốn quá nhiều thời gian để soạn.”</blockquote>
+                  <h3>Trần Tiến Cường</h3><p class="role">Backend Developer</p>
+                </article>
+              </div>
+              <button class="mm-ar left" id="mmPrevFb" aria-label="Feedback trước">‹</button>
+              <button class="mm-ar right" id="mmNextFb" aria-label="Feedback sau">›</button>
+            </div>
+            <div class="mm-dots" id="mmDotsFb"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-pro">
+    <div class="container footer-pro__wrap">
+      <!-- Cột 1 -->
+      <div class="footer-pro__col footer-pro__brand">
+        <h4 class="footer-pro__title">
+          <i data-lucide="graduation-cap" class="icon-white"></i>
+          CÔNG TY TNHH TƯ VẤN VÀ PHÁT TRIỂN GIÁO DỤC INNEDU
+        </h4>
+        <ul class="footer-pro__list">
+          <li><i data-lucide="map-pin" class="icon-white"></i> 26 Đường số 37, dân cư Tân Quy Đông, Quận 7, Hồ Chí Minh</li>
+          <li><i data-lucide="phone" class="icon-white"></i> 0918 250 667</li>
+          <li><i data-lucide="mail" class="icon-white"></i> info@innedu.vn</li>
+          <li><i data-lucide="globe" class="icon-white"></i> https://innedu.vn</li>
+          <li><i data-lucide="badge-check" class="icon-white"></i> Mã số DN: 0311993505 – cấp ngày 04/10/2012</li>
+        </ul>
+        <div class="footer-pro__actions">
+          <a class="btn btn--light" href="mailto:info@innedu.vn">
+            <i data-lucide="send" class="icon-green"></i> Gửi yêu cầu liên hệ
+          </a>
+          <a class="btn btn--light" href="https://maps.app.goo.gl/3ugxcAHw6oLgWyQf6" target="_blank" rel="noopener">
+            <i data-lucide="map" class="icon-blue"></i> Bản đồ chỉ đường
+          </a>
+        </div>
+      </div>
+
+      <!-- Cột 2 -->
+      <div class="footer-pro__col">
+        <h5>Trang chủ</h5>
+        <ul class="footer-pro__links">
+          <li><a href="https://innedu.vn/vi/info/gioi-thieu-innedu.html">Giới thiệu / Lợi ích</a></li>
+          <li><a href="https://innedu.org/user/community">Lĩnh vực hoạt động</a></li>
+          <li><a href="https://innedu.vn/vi/info/gioi-thieu-innedu.html">Quy trình</a></li>
+          <li><a href="https://www.facebook.com/share/g/1FkQDaBrCV">Tin tức & sự kiện</a></li>
+        </ul>
+      </div>
+
+      <!-- Cột 3 -->
+      <div class="footer-pro__col">
+        <h5>Tài nguyên</h5>
+        <ul class="footer-pro__links">
+          <li><a href="/templates">Thư viện mẫu</a></li>
+          <li><a href="/static/preview.html">Thư viện minh hoạ</a></li>
+          <li><a href="/login">Tuyển dụng</a></li>
+          <li><a href="#">Sơ đồ website</a></li>
+        </ul>
+      </div>
+
+      <!-- Cột 4 -->
+      <div class="footer-pro__col footer-pro__social">
+        <h5>Kết nối với chúng tôi</h5>
+        <div class="socials">
+          <a class="socials__btn fb" href="https://www.facebook.com/share/g/1Ga2R59L81/" target="_blank" rel="noopener noreferrer"><i data-lucide="facebook"></i></a>
+          <a class="socials__btn yt" href="https://www.youtube.com/@RobokiAI" target="_blank" rel="noopener noreferrer"><i data-lucide="youtube"></i></a>
+          <a class="socials__btn link" href="https://innedu.org" target="_blank" rel="noopener noreferrer" aria-label="Website innedu.vn">
+            <i data-lucide="link"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-pro__bottom">
+      <div class="container">
+        <p>© <span id="year"></span> Mindmap. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <script src="/static/landing/landing.js" defer></script>
+</body>
+</html>

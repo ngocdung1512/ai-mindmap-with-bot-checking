@@ -1,0 +1,60 @@
+{
+  "meta": { "name": "Operations Strategy (long)", "author": "you", "version": "4.1" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Ops Strategy",
+    "expanded": true,
+    "children": [
+      {
+        "id": "goals",
+        "topic": "Goals",
+        "children": [
+          { "id": "eff", "topic": "Efficiency" },
+          { "id": "scale", "topic": "Scalability" },
+          { "id": "resil", "topic": "Resilience/Continuity" },
+          { "id": "cost", "topic": "Cost reduction" }
+        ]
+      },
+      {
+        "id": "initiatives",
+        "topic": "Initiatives",
+        "expanded": true,
+        "children": [
+          {
+            "id": "auto",
+            "topic": "Automation",
+            "children": [
+              { "id": "rpa", "topic": "RPA" },
+              { "id": "qa", "topic": "QA automation" },
+              { "id": "aiops", "topic": "AIOps/Monitoring" }
+            ]
+          },
+          { "id": "digit", "topic": "Digitalization (ERP/DMS)" },
+          { "id": "vendor", "topic": "Vendor Mgmt" },
+          { "id": "sustain", "topic": "Sustainability/ESG" }
+        ]
+      },
+      {
+        "id": "risks",
+        "topic": "Risks",
+        "children": [
+          { "id": "supply", "topic": "Supply chain" },
+          { "id": "compliance", "topic": "Compliance" },
+          { "id": "dr", "topic": "Disaster recovery" },
+          { "id": "cyber", "topic": "Cyber risks" }
+        ]
+      },
+      {
+        "id": "metrics",
+        "topic": "Metrics",
+        "children": [
+          { "id": "cycle", "topic": "Cycle time" },
+          { "id": "util", "topic": "Utilization" },
+          { "id": "roi", "topic": "ROI" },
+          { "id": "csat", "topic": "CSAT/NPS" }
+        ]
+      }
+    ]
+  }
+}

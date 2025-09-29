@@ -1,0 +1,102 @@
+{
+  "meta": { "name": "System Architecture", "author": "you", "version": "3.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "System Architecture",
+    "expanded": true,
+    "children": [
+      {
+        "id": "patterns",
+        "topic": "Patterns",
+        "expanded": true,
+        "children": [
+          { "id": "pat_mono", "topic": "Monolith" },
+          {
+            "id": "pat_micro",
+            "topic": "Microservices",
+            "children": [
+              { "id": "svc_comm", "topic": "Service communication" },
+              { "id": "svc_disc", "topic": "Service discovery" },
+              { "id": "svc_bound", "topic": "Bounded context" }
+            ]
+          },
+          { "id": "pat_event", "topic": "Event-driven" },
+          { "id": "pat_srvless", "topic": "Serverless (FaaS)" }
+        ]
+      },
+      {
+        "id": "perf",
+        "topic": "Performance",
+        "children": [
+          { "id": "perf_cache", "topic": "Caching tiers" },
+          { "id": "perf_lb", "topic": "Load balancing" },
+          { "id": "perf_async", "topic": "Async & queue" },
+          { "id": "perf_profile", "topic": "Profiling/Tracing hotspots" }
+        ]
+      },
+      {
+        "id": "scale",
+        "topic": "Scalability",
+        "children": [
+          { "id": "scale_h", "topic": "Horizontal scale" },
+          { "id": "scale_v", "topic": "Vertical scale (limits)" },
+          {
+            "id": "scale_data",
+            "topic": "Data scale",
+            "children": [
+              { "id": "shard", "topic": "Sharding" },
+              { "id": "replica", "topic": "Read replicas" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "topic": "Security",
+        "children": [
+          { "id": "sec_authn", "topic": "Authentication" },
+          { "id": "sec_authz", "topic": "Authorization" },
+          { "id": "sec_secrets", "topic": "Secrets mgmt" },
+          { "id": "sec_zero", "topic": "Zero-Trust edges" }
+        ]
+      },
+      {
+        "id": "reliability",
+        "topic": "Reliability",
+        "children": [
+          { "id": "rel_slo", "topic": "SLO/SLA/Error budget" },
+          { "id": "rel_circuit", "topic": "Circuit breaker" },
+          { "id": "rel_retry", "topic": "Retry & backoff" },
+          { "id": "rel_idem", "topic": "Idempotency keys" }
+        ]
+      },
+      {
+        "id": "data",
+        "topic": "Data",
+        "children": [
+          { "id": "data_model", "topic": "Modeling" },
+          { "id": "data_cqrs", "topic": "CQRS" },
+          { "id": "data_eventsrc", "topic": "Event sourcing" }
+        ]
+      },
+      {
+        "id": "observ",
+        "topic": "Observability",
+        "children": [
+          { "id": "obs_logs", "topic": "Logs" },
+          { "id": "obs_metrics", "topic": "Metrics" },
+          { "id": "obs_traces", "topic": "Traces" }
+        ]
+      },
+      {
+        "id": "cost",
+        "topic": "Cost & Ops",
+        "children": [
+          { "id": "cost_right", "topic": "Right-sizing" },
+          { "id": "cost_cache", "topic": "Cache hit ratio" }
+        ]
+      }
+    ]
+  }
+}

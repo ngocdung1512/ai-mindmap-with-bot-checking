@@ -1,0 +1,61 @@
+{
+  "meta": { "name": "Team Management (long)", "author": "you", "version": "4.1" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Team Management",
+    "expanded": true,
+    "children": [
+      {
+        "id": "roles",
+        "topic": "Roles",
+        "children": [
+          { "id": "lead", "topic": "Leadership" },
+          { "id": "spec", "topic": "Specialists" },
+          { "id": "support", "topic": "Support Staff" },
+          { "id": "intern", "topic": "Interns/Apprentices" }
+        ]
+      },
+      {
+        "id": "culture",
+        "topic": "Culture",
+        "children": [
+          { "id": "values", "topic": "Values" },
+          { "id": "dei", "topic": "DEI" },
+          { "id": "rituals", "topic": "Feedback rituals" },
+          { "id": "team_build", "topic": "Team building" }
+        ]
+      },
+      {
+        "id": "perf",
+        "topic": "Performance",
+        "expanded": true,
+        "children": [
+          { "id": "okrs", "topic": "OKRs" },
+          { "id": "oneonone", "topic": "1:1s" },
+          { "id": "reviews360", "topic": "360 reviews" },
+          { "id": "calib", "topic": "Calibration" },
+          { "id": "pips", "topic": "PIPs" }
+        ]
+      },
+      {
+        "id": "growth",
+        "topic": "Growth",
+        "children": [
+          {
+            "id": "mentor",
+            "topic": "Mentorship",
+            "children": [
+              { "id": "pair", "topic": "Pairing" },
+              { "id": "plan", "topic": "Plan & goals" },
+              { "id": "reverse", "topic": "Reverse mentoring" }
+            ]
+          },
+          { "id": "train", "topic": "Training" },
+          { "id": "career", "topic": "Career paths" },
+          { "id": "succession", "topic": "Succession planning" }
+        ]
+      }
+    ]
+  }
+}

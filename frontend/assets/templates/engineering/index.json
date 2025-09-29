@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "eng-architecture",
+      "title": "System Architecture",
+      "thumb": "../../thumbs/background/engineering/engineer1.jpg",
+      "preview": "../../thumbs/previews/engineering/eng1_preview.jpg",
+      "json": "engineering_architecture.json",
+      "defaultLayout": "horizontal"
+    },
+    {
+      "id": "eng-devops",
+      "title": "DevOps Workflow",
+      "thumb": "../../thumbs/background/engineering/engineer2.jpg",
+      "preview": "../../thumbs/previews/engineering/eng2_preview.jpg",
+      "json": "engineering_devops.json",
+      "defaultLayout": "balanced"
+    },
+    {
+      "id": "eng-backend",
+      "title": "Backend Services",
+      "thumb": "../../thumbs/background/engineering/engineer3.jpg",
+      "preview": "../../thumbs/previews/engineering/eng3_preview.jpg",
+      "json": "engineering_backend.json",
+      "defaultLayout": "classic"
+    },
+    {
+      "id": "eng-frontend",
+      "title": "Frontend Modules",
+      "thumb": "../../thumbs/background/engineering/engineer4.png",
+      "preview": "../../thumbs/previews/engineering/eng4_preview.jpg",
+      "json": "engineering_frontend.json",
+      "defaultLayout": "all-left"
+    },
+    {
+      "id": "eng-testing",
+      "title": "Testing Frameworks",
+      "thumb": "../../thumbs/background/engineering/engineer5.jpg",
+      "preview": "../../thumbs/previews/engineering/eng5_preview.jpg",
+      "json": "engineering_testing.json",
+      "defaultLayout": "force"
+    }
+  ]
+}

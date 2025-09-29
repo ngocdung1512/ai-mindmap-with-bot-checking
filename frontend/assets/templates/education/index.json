@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "edu-semester-plan",
+      "title": "Kế hoạch học kỳ",
+      "thumb": "../../thumbs/background/education/edu1.png",
+      "preview": "../../thumbs/previews/education/edu1_preview.jpg",
+      "json": "semester_plan.json",
+      "defaultLayout": "balanced"
+    },
+    {
+      "id": "edu-study-skills",
+      "title": "Kỹ năng học tập",
+      "thumb": "../../thumbs/background/education/edu2.jpg",
+      "preview": "../../thumbs/previews/education/edu2_preview.jpg",
+      "json": "study_skills.json",
+      "defaultLayout": "classic"
+    },
+    {
+      "id": "edu-data-science-path",
+      "title": "Lộ trình Data Science",
+      "thumb": "../../thumbs/background/education/edu3.jpg",
+      "preview": "../../thumbs/previews/education/edu3_preview.jpg",
+      "json": "data_science_path.json",
+      "defaultLayout": "vertical"
+    },
+    {
+      "id": "edu-exam-prep",
+      "title": "Ôn thi THPT",
+      "thumb": "../../thumbs/background/education/edu4.jpg",
+      "preview": "../../thumbs/previews/education/edu4_preview.jpg",
+      "json": "exam_prep.json",
+      "defaultLayout": "radial"
+    },
+    {
+      "id": "edu-class-plan",
+      "title": "Kế hoạch lớp học",
+      "thumb": "../../thumbs/background/education/edu5.png",
+      "preview": "../../thumbs/previews/education/edu5_preview.jpg",
+      "json": "class_plan.json",
+      "defaultLayout": "all-right"
+    }
+  ]
+}

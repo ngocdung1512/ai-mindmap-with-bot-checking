@@ -1,5 +1,31 @@
 {
   "dependencies": {
-    "marked": "^16.1.1"
-  }
+    "cytoscape": "^3.33.1",
+    "cytoscape-cola": "^2.5.1",
+    "cytoscape-dagre": "^2.5.0",
+    "cytoscape-fcose": "^2.2.0",
+    "elkjs": "^0.10.0",
+    "marked": "^16.1.1",
+    "minimist": "^1.2.8",
+    "puppeteer": "^24.17.0",
+    "vis-timeline": "^8.3.0"
+  },
+  "name": "ai-mindmap",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuanAI123/Mindmapping.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/LuanAI123/Mindmapping/issues"
+  },
+  "homepage": "https://github.com/LuanAI123/Mindmapping#readme",
+  "description": ""
 }

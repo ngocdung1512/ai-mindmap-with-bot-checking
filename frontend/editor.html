@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Editor | AI Mindmap (D3)</title>
+  <style>
+    html, body { height:100%; margin:0; }
+    body { font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#fff; overflow:hidden; }
+    .shell { display:flex; flex-direction:column; height:100%; width:100%; }
+
+    .topbar { flex:0 0 auto; display:flex; align-items:center; gap:12px;
+      padding:8px 12px; border-bottom:1px solid #e5e7eb; background:#fff; }
+    .brand { font-weight:700; }
+    .title { font-size:18px; font-weight:600; margin-left:8px; }
+    .spacer { flex:1; }
+    .btn, select { height:34px; padding:0 10px; border:1px solid #d1d5db; border-radius:8px; background:#fff; cursor:pointer; }
+    .btn.primary { background:#2563eb; border-color:#2563eb; color:#fff; }
+    .btn.icon { width:34px; padding:0; font-weight:700; }
+    .group { display:flex; gap:6px; align-items:center; }
+
+    .stage { position:relative; flex:1; width:100%; height:100%; overflow:hidden; background:#fff; }
+    #stage_bg { position:absolute; inset:0; background-position:center; background-repeat:no-repeat; background-size:cover; z-index:0; }
+    .engine { position:absolute; inset:0; z-index:1; display:none; }
+    .engine.active { display:block; }
+    .engine svg { width:100%; height:100%; display:block; }
+
+    .node-rect { fill:#ffffff; stroke:#2563eb; stroke-width:1.2px; rx:6; }
+    .node-text { font:13px/1.35 sans-serif; fill:#111827; }
+    .link { fill:none; stroke:#9ca3af; stroke-width:1.2px; }
+    
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: #6b7280;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    
+    .nav-links a:hover {
+      color: #111827;
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">AI Mindmap</div>
+      <div class="title" id="ed-title">Đang tải...</div>
+
+      <div class="spacer"></div>
+      
+      <nav class="nav-links">
+        <a href="/">Trang chính</a>
+        <a href="/templates">Templates</a>
+        <a href="/writebot">WriteBot</a>
+      </nav>
+
+      <div class="group">
+        <label for="layoutSelect" style="font-size:13px;color:#6b7280">Layout</label>
+        <select id="layoutSelect">
+          <option value="classic">Classic</option>
+          <option value="all-right">All Right</option>
+          <option value="all-left">All Left</option>
+          <option value="balanced">Balanced</option>
+          <option value="tree-vertical">Vertical Tree</option>
+          <option value="tree-horizontal">Horizontal Tree</option>
+          <option value="radial">Radial / Circular</option>
+          <option value="fishbone">Fishbone / Ishikawa</option>
+          <option value="force">Force-directed</option>
+        </select>
+        <button id="btn-export" class="btn primary" type="button">Xuất JSON</button>
+      </div>
+
+      <div class="group" style="margin-left:10px">
+        <button id="btn-zoom-out" class="btn icon" title="Thu nhỏ" type="button">−</button>
+        <button id="btn-zoom-reset" class="btn" title="Về 100%" type="button">100%</button>
+        <button id="btn-zoom-in" class="btn icon" title="Phóng to" type="button">+</button>
+        <button id="btn-center" class="btn" title="Căn giữa" type="button">Căn giữa</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div id="stage_bg" aria-hidden="true"></div>
+      <div id="svg_canvas" class="engine active" aria-label="D3 canvas"></div>
+      <div id="cy_canvas"  class="engine" aria-label="Cytoscape canvas"></div>
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+
+  <!-- Editor logic (cache-bust) -->
+  <script src="./editor.js?v=20250828-01" defer></script>
+
+  <noscript>Vui lòng bật JavaScript để sử dụng trình chỉnh sửa.</noscript>
+</body>
+</html>

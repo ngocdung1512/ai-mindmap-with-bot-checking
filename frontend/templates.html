@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mindmap Templates</title>
+
+  <!-- CSS giao diện trang Templates -->
+  <link rel="stylesheet" href="/static/templates.css" />
+  <!-- CSS của jsMind (bắt buộc để mindmap hiển thị đúng) -->
+  <link rel="stylesheet" href="/static/libs/jsmind/jsmind.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nv" role="navigation" aria-label="Thanh điều hướng">
+    <div class="nv__brand">AI Mindmap</div>
+    <nav class="nv__links">
+      <a href="/">Trang chính</a>
+      <a class="active" href="/templates" aria-current="page">Templates</a>
+      <a href="/writebot">WriteBot</a>
+    </nav>
+  </header>
+
+  <!-- Layout chính -->
+  <main class="tpl" role="main">
+    <!-- Sidebar -->
+    <aside class="tpl__sidebar" aria-label="Bộ lọc và danh mục">
+      <input id="tpl-search" class="tpl__search" placeholder="Tìm template..." autocomplete="off" />
+      <div id="tpl-cats" class="tpl__cats" role="tablist" aria-label="Danh mục templates"></div>
+    </aside>
+
+    <!-- Khu vực lưới templates -->
+    <section class="tpl__grid-wrap" aria-live="polite">
+      <h1 class="tpl__title">Mindmap Templates</h1>
+
+      <!-- Lưới card; nội dung sẽ do templates.js render -->
+      <div id="tpl-grid" class="tpl__grid" aria-label="Danh sách template"></div>
+
+      <!-- Trạng thái rỗng -->
+      <div id="tpl-empty" class="tpl__empty" style="display:none;">Không có template phù hợp.</div>
+    </section>
+  </main>
+
+  <!-- Overlay xem trước / trình xem lớn -->
+  <div id="tpl-editor" class="editor" style="display:none;" aria-hidden="true">
+    <div class="editor__panel" role="dialog" aria-modal="true" aria-labelledby="ed-title">
+      <div class="editor__head">
+        <h2 id="ed-title">Xem template</h2>
+        <div class="editor__actions">
+          <button id="ed-bg-prev" class="btn ghost" aria-label="Mẫu trước">◀</button>
+          <button id="ed-bg-next" class="btn ghost" aria-label="Mẫu sau">▶</button>
+          <button id="ed-use" class="btn primary" aria-label="Sử dụng mẫu này">Sử dụng</button>
+          <button id="ed-close" class="btn" aria-label="Đóng">Đóng</button>
+        </div>
+      </div>
+
+      <div class="editor__canvas">
+        <div class="editor__canvas-inner">
+          <!-- jsMind sẽ render mindmap xem trước kích thước lớn vào đây -->
+          <div id="editor-canvas-frame" class="editor__canvas-frame" role="region" aria-label="Khung xem trước mindmap"></div>
+        </div>
+      </div>
+
+      <div class="editor__note">
+        Đây là phần xem trước. Nhấn <b>Sử dụng</b> để mở mẫu trong trang chỉnh sửa và thay đổi nội dung các node.
+      </div>
+    </div>
+  </div>
+
+  <!-- Thư viện jsMind phải nạp trước templates.js để có thể render thumbnail mini -->
+  <script src="/static/libs/jsmind/jsmind.js"></script>
+
+  <!-- Logic trang Templates (render sidebar, lưới, thumbnail, overlay) -->
+  <script src="/static/templates.js" defer></script>
+</body>
+</html>

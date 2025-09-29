@@ -1,0 +1,62 @@
+{
+  "meta": {"name": "Kế hoạch lớp học", "author": "you", "version": "3.0"},
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Kế hoạch lớp học",
+    "expanded": true,
+    "children": [
+      {
+        "id": "lesson",
+        "topic": "Bài học",
+        "expanded": true,
+        "children": [
+          {"id": "ls1", "topic": "Giới thiệu & mục tiêu"},
+          {
+            "id": "ls2",
+            "topic": "Thực hành",
+            "children": [
+              {"id": "ls2_a", "topic": "Bài tập nhóm"},
+              {"id": "ls2_b", "topic": "Demo trên lớp"},
+              {"id": "ls2_c", "topic": "Phản hồi nhanh"}
+            ]
+          },
+          {"id": "ls3", "topic": "Ôn tập & tổng kết"}
+        ]
+      },
+      {
+        "id": "assess",
+        "topic": "Đánh giá",
+        "children": [
+          {"id": "as_hw", "topic": "Bài tập về nhà"},
+          {"id": "as_quiz", "topic": "Quiz ngắn"},
+          {"id": "as_mid", "topic": "Giữa kỳ"},
+          {"id": "as_final", "topic": "Cuối kỳ"}
+        ]
+      },
+      {
+        "id": "res",
+        "topic": "Tài nguyên",
+        "children": [
+          {"id": "res_slide", "topic": "Slide + tài liệu"},
+          {"id": "res_video", "topic": "Video hướng dẫn"}
+        ]
+      },
+      {
+        "id": "policy",
+        "topic": "Quy định lớp",
+        "children": [
+          {"id": "pol_att", "topic": "Điểm danh & chuyên cần"},
+          {
+            "id": "pol_collab",
+            "topic": "Làm việc nhóm",
+            "children": [
+              {"id": "pol_role", "topic": "Phân vai"},
+              {"id": "pol_conflict", "topic": "Xử lý xung đột"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

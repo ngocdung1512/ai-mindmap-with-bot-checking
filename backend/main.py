@@ -38,12 +38,27 @@ app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 # 🌐 Trả về giao diện chính
 @app.get("/")
 async def serve_index():
+    return FileResponse(os.path.join(frontend_dir, "landing/landing.html"))
+
+# 🌐 Trang index (mindmap chính)
+@app.get("/index")
+async def serve_main_index():
     return FileResponse(os.path.join(frontend_dir, "index.html"))
 
 # 🌐 Trang đăng nhập nhanh
 @app.get("/login")
 async def serve_login():
     return FileResponse(os.path.join(frontend_dir, "login.html"))
+
+# 🌐 Trang Templates
+@app.get("/templates")
+async def serve_templates():
+    return FileResponse(os.path.join(frontend_dir, "templates.html"))
+
+# 🌐 Trang WriteBot
+@app.get("/writebot")
+async def serve_writebot():
+    return FileResponse(os.path.join(frontend_dir, "writebot.html"))
 
 # ✅ Kiểm tra nếu prompt yêu cầu thông tin thời gian thực
 def needs_web_search(prompt: str) -> bool:
@@ -121,4 +136,5 @@ async def chatbot(req: Request):
 # 🔧 Chạy thủ công bằng Python trực tiếp
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("backend.main:app", host="127.0.0.1", port=8014, reload=True)
+    uvicorn.run("backend.main:app", host="127.0.0.1", port=8014,reload=True)
+

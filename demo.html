@@ -2,125 +2,84 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Mindmap Sidebar Demo</title>
+  <title>Chatbot Demo Feedback</title>
   <style>
-    body {
-      display: flex;
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f9fafb;
-    }
-    .sidebar {
-      width: 260px;
-      background: #f3f4f6;
-      padding: 16px;
-      height: 100vh;
-      box-shadow: 2px 0 5px rgba(0,0,0,0.05);
-      transition: 0.3s;
-    }
-    .main {
-      flex: 1;
-      padding: 24px;
-    }
-    .button {
-      background: #6366f1;
-      color: white;
-      padding: 8px 12px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-weight: bold;
-      margin-top: 16px;
-      margin-bottom: 8px;
-    }
-    .item {
-      background: white;
-      padding: 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .item:hover {
-      background: #e0e7ff;
-    }
-    .mindmap-box {
-      background: #eef2ff;
-      padding: 16px;
-      border-radius: 8px;
-      margin-top: 16px;
-      white-space: pre-wrap;
-    }
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; }
+    #chatbox { width: 600px; margin: 30px auto; background: #fff; border-radius: 10px; 
+               padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .message { margin: 10px 0; padding: 10px 15px; border-radius: 8px; max-width: 80%; }
+    .user { background: #0084ff; color: white; margin-left: auto; }
+    .bot { background: #e9ecef; color: #333; margin-right: auto; position: relative; }
+    .feedback { margin-top: 5px; font-size: 14px; }
+    .feedback button { margin-right: 5px; cursor: pointer; }
+    .feedback-box { margin-top: 8px; }
+    textarea { width: 95%; height: 50px; padding: 5px; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-<div class="sidebar" id="sidebar-default">
-  <button class="button" onclick="showRecent()">🧠 Sơ đồ của tôi</button>
-  <div class="section-title">Tóm tắt tài liệu</div>
-  <div class="item">📄 PDF</div>
-  <div class="item">📝 Word / TXT</div>
-  <div class="item">📊 Excel</div>
-  <div class="item">🎞 Video</div>
-  <div class="item">🌐 Website</div>
-</div>
+  <div id="chatbox">
+    <div class="message bot">
+      Xin chào! Tôi có thể giúp gì cho bạn hôm nay?
+      <div class="feedback">
+        <button onclick="likeFeedback(this)">👍 Hài lòng</button>
+        <button onclick="dislikeFeedback(this)">👎 Không hài lòng</button>
+      </div>
+    </div>
+    <div class="message user">Tôi muốn xem demo chatbot.</div>
+    <div class="message bot">
+      Đây là phản hồi demo giống ChatGPT. Bạn có thể thử nút đánh giá bên dưới.
+      <div class="feedback">
+        <button onclick="likeFeedback(this)">👍 Hài lòng</button>
+        <button onclick="dislikeFeedback(this)">👎 Không hài lòng</button>
+      </div>
+    </div>
+  </div>
 
-<div class="sidebar" id="sidebar-recent" style="display:none">
-  <button class="button" onclick="goBack()">← Quay lại</button>
-  <div class="section-title">Gần đây</div>
-  <div class="item" onclick="loadMindmap('vcap')">📘 VCAP Marketing</div>
-  <div class="item" onclick="loadMindmap('ai')">🤖 Lộ trình AI</div>
-  <div class="item" onclick="loadMindmap('vanhoc')">📖 Vợ chồng A Phủ</div>
-</div>
+  <script>
+    function likeFeedback(btn) {
+      const parent = btn.parentElement;
+      parent.innerHTML = `
+        Xin cảm ơn. Bạn có muốn góp ý gì thêm không?<br>
+        <button onclick="showFeedbackBox(this)">Có</button>
+        <button onclick="endFeedback(this)">Không</button>
+      `;
+      console.log("User clicked LIKE 👍");
+    }
 
-<div class="main">
-  <h2>Trình tạo sơ đồ</h2>
-  <button onclick="createMindmap()">Tạo sơ đồ mới</button>
-  <div id="output">Chưa có sơ đồ nào.</div>
-</div>
+    function dislikeFeedback(btn) {
+      const parent = btn.parentElement;
+      parent.innerHTML = `
+        Vui lòng nhập góp ý của bạn:<br>
+        <textarea></textarea><br>
+        <button onclick="submitFeedback(this, 'dislike')">Gửi</button>
+      `;
+      console.log("User clicked DISLIKE 👎");
+    }
 
-<script>
-  const maps = {
-    vcap: `VCAP Marketing:
-- Value: Giá trị cung cấp cho khách hàng
-- Access: Kênh phân phối dễ tiếp cận
-- Cost: Tối ưu chi phí cho khách hàng
-- Promotion: Truyền thông hiệu quả`,
+    function showFeedbackBox(btn) {
+      const parent = btn.parentElement;
+      parent.innerHTML = `
+        Vui lòng nhập góp ý của bạn:<br>
+        <textarea></textarea><br>
+        <button onclick="submitFeedback(this, 'like')">Gửi</button>
+      `;
+    }
 
-    ai: `Lộ trình Học Trí Tuệ Nhân Tạo:
-- Giai đoạn 1: Python, Toán
-- Giai đoạn 2: Machine Learning
-- Giai đoạn 3: Deep Learning
-- Giai đoạn 4: Dự án thực tế`,
+    function endFeedback(btn) {
+      btn.parentElement.innerHTML = `Cảm ơn bạn đã phản hồi 👍`;
+      console.log("User clicked LIKE without extra feedback.");
+    }
 
-    vanhoc: `Tóm tắt Vợ chồng A Phủ:
-- Nhân vật chính: Mị, A Phủ
-- Chủ đề: Áp bức, khát vọng tự do
-- Nghệ thuật: Miêu tả tâm lý, tả cảnh độc đáo`
-  };
-
-  function showRecent() {
-    document.getElementById("sidebar-default").style.display = "none";
-    document.getElementById("sidebar-recent").style.display = "block";
-  }
-
-  function goBack() {
-    document.getElementById("sidebar-recent").style.display = "none";
-    document.getElementById("sidebar-default").style.display = "block";
-  }
-
-  function createMindmap() {
-    document.getElementById("output").innerHTML =
-      `<div class='mindmap-box'>[Sơ đồ mới tạo - bạn có thể tích hợp jsMind tại đây]</div>`;
-  }
-
-  function loadMindmap(type) {
-    const content = maps[type] || "Không tìm thấy sơ đồ.";
-    document.getElementById("output").innerHTML =
-      `<div class='mindmap-box'>${content}</div>`;
-  }
-</script>
+    function submitFeedback(btn, type) {
+      const textarea = btn.parentElement.querySelector("textarea");
+      const feedbackText = textarea.value;
+      btn.parentElement.innerHTML = 
+        type === 'like' 
+        ? "Cảm ơn bạn đã đóng góp ý kiến 🙏" 
+        : "Chúng tôi xin ghi nhận ý kiến và khắc phục sai sót này, cảm ơn bạn đã đóng góp ý kiến!";
+      console.log(`User feedback (${type}): ${feedbackText}`);
+    }
+  </script>
 </body>
 </html>

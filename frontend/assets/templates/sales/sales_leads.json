@@ -1,0 +1,66 @@
+{
+  "meta": { "name": "Lead Generation (long)", "author": "you", "version": "4.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root", "topic": "Lead Generation", "expanded": true,
+    "children": [
+      {
+        "id": "sources", "topic": "Sources", "expanded": true,
+        "children": [
+          { "id": "src_inbound", "topic": "Inbound (SEO/Content/Community)" },
+          {
+            "id": "src_paid", "topic": "Paid",
+            "children": [
+              { "id": "p_search", "topic": "Search (Brand/Non-brand)" },
+              { "id": "p_social", "topic": "Social (LI/FB/TT)" },
+              { "id": "p_display", "topic": "Display/Retargeting" }
+            ]
+          },
+          {
+            "id": "src_outbound", "topic": "Outbound",
+            "children": [
+              { "id": "ob_email", "topic": "Email sequences" },
+              { "id": "ob_call", "topic": "Call blitz" },
+              { "id": "ob_linkedin", "topic": "LinkedIn plays" }
+            ]
+          },
+          { "id": "src_partner", "topic": "Partners/Referrals" },
+          { "id": "src_events", "topic": "Events/Webinars/Meetups" }
+        ]
+      },
+      {
+        "id": "ops", "topic": "Operations", "expanded": true,
+        "children": [
+          { "id": "op_icp", "topic": "ICP & Scoring (fit/intent)" },
+          {
+            "id": "op_routing", "topic": "Routing",
+            "children": [
+              { "id": "route_geo", "topic": "Geo/Territory" },
+              { "id": "route_seg", "topic": "Seg/Vertical" },
+              { "id": "route_round", "topic": "Round-robin/Load" }
+            ]
+          },
+          { "id": "op_enrich", "topic": "Enrichment (firmo/techno/signals)" },
+          { "id": "op_sla", "topic": "SLAs (speed-to-lead/response time)" }
+        ]
+      },
+      {
+        "id": "enable", "topic": "Enablement",
+        "children": [
+          { "id": "en_play", "topic": "Playbooks/Scripts" },
+          { "id": "en_assets", "topic": "One-pagers/Decks" },
+          { "id": "en_training", "topic": "Training/Certs" }
+        ]
+      },
+      {
+        "id": "metrics", "topic": "Metrics", "expanded": true,
+        "children": [
+          { "id": "m_mql", "topic": "MQL → SQL rate" },
+          { "id": "m_cpl", "topic": "CPL/CAC (by channel)" },
+          { "id": "m_conv", "topic": "Lead → Meeting → Opportunity" },
+          { "id": "m_payback", "topic": "Payback period" }
+        ]
+      }
+    ]
+  }
+}

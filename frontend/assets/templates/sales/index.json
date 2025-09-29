@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "sale-leads",
+      "title": "Lead Generation",
+      "thumb": "../../thumbs/background/sales/sale1.jpg",
+      "preview": "../../thumbs/previews/sales/sale1_preview.jpg",
+      "json": "sales_leads.json",
+      "defaultLayout": "all-right"
+    },
+    {
+      "id": "sale-pipeline",
+      "title": "Sales Pipeline",
+      "thumb": "../../thumbs/background/sales/sale2.jpg",
+      "preview": "../../thumbs/previews/sales/sale2_preview.jpg",
+      "json": "sales_pipeline.json",
+      "defaultLayout": "horizontal"
+    },
+    {
+      "id": "sale-skills",
+      "title": "Sales Skills",
+      "thumb": "../../thumbs/background/sales/sale3.jpg",
+      "preview": "../../thumbs/previews/sales/sale3_preview.jpg",
+      "json": "sales_skills.json",
+      "defaultLayout": "balanced"
+    },
+    {
+      "id": "sale-tools",
+      "title": "Sales Tools",
+      "thumb": "../../thumbs/background/sales/sale4.jpg",
+      "preview": "../../thumbs/previews/sales/sale4_preview.jpg",
+      "json": "sales_tools.json",
+      "defaultLayout": "classic"
+    },
+    {
+      "id": "sale-strategy",
+      "title": "Sales Strategy",
+      "thumb": "../../thumbs/background/sales/sale5.jpg",
+      "preview": "../../thumbs/previews/sales/sale5_preview.jpg",
+      "json": "sales_strategy.json",
+      "defaultLayout": "radial"
+    }
+  ]
+}

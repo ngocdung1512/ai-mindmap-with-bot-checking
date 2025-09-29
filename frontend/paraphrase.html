@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Paraphrase</title>
+  <link rel="stylesheet" href="/assets/images/icon.gif" as="image" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    /* Minimal styles for QuillBot-like layout */
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:#f7f8fa; }
+    .container { display: flex; height: 100vh; }
+    .sidebar { width: 240px; background: #ffffff; border-right: 1px solid #e5e7eb; padding: 16px; box-sizing: border-box; }
+    .sidebar h2 { margin: 0 0 12px; font-size: 18px; }
+    .nav { display: grid; gap: 8px; }
+    .nav a { text-decoration: none; color: #111827; padding: 10px 12px; border-radius: 8px; display: block; background: #f3f4f6; }
+    .nav a.active { background: #065f46; color: #fff; }
+
+    .main { flex: 1; display: flex; flex-direction: column; }
+    .topbar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background:#ffffff; border-bottom:1px solid #e5e7eb; }
+    .topbar .modes { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { padding: 8px 12px; border-radius: 999px; border: 1px solid #e5e7eb; background:#fff; cursor: pointer; font-size: 13px; }
+    .chip.active { background:#111827; color:#fff; border-color:#111827; }
+    .controls { margin-left:auto; display:flex; align-items:center; gap:12px; }
+    .slider { width:160px; }
+
+    .panes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+    .pane { background:#ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; display:flex; flex-direction:column; }
+    .pane h3 { margin: 0 0 8px; font-size: 14px; color:#6b7280; }
+    textarea, .output { flex:1; width:100%; border: none; outline: none; resize: none; font: 14px/1.6 Menlo, Consolas, ui-monospace, SFMono-Regular; color:#111827; }
+    .output { white-space: pre-wrap; }
+    .actions { display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
+    .btn { padding: 10px 14px; background:#111827; color:#fff; border:none; border-radius:8px; cursor:pointer; }
+    .btn.secondary { background:#f3f4f6; color:#111827; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Mindmapping AI</h2>
+      <div class="nav">
+        <a href="/">Trang chủ</a>
+        <a href="/templates">Templates</a>
+        <a href="/paraphrase" class="active">Paraphrase</a>
+        <a href="/summarizer">Summarizer</a>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="modes" id="modes">
+          <button class="chip active" data-mode="standard">Standard</button>
+          <button class="chip" data-mode="fluency">Fluency</button>
+          <button class="chip" data-mode="formal">Formal</button>
+          <button class="chip" data-mode="academic">Academic</button>
+          <button class="chip" data-mode="simple">Simple</button>
+          <button class="chip" data-mode="creative">Creative</button>
+          <button class="chip" data-mode="expand">Expand</button>
+          <button class="chip" data-mode="shorten">Shorten</button>
+          <button class="chip" data-mode="humanize">Humanize</button>
+        </div>
+        <div class="controls">
+          <label>Synonyms</label>
+          <input id="synonyms" class="slider" type="range" min="0" max="4" value="2" />
+          <select id="language">
+            <option value="auto">Auto</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+          <button id="rephrase" class="btn">Paraphrase</button>
+        </div>
+      </div>
+      <div class="panes">
+        <section class="pane">
+          <h3>Input</h3>
+          <textarea id="input" placeholder="Dán văn bản của bạn ở đây..."></textarea>
+          <div class="actions">
+            <button id="clear" class="btn secondary">Clear</button>
+          </div>
+        </section>
+        <section class="pane">
+          <h3>Output</h3>
+          <div id="output" class="output"></div>
+          <div class="actions">
+            <button id="copy" class="btn secondary">Copy</button>
+            <button id="export" class="btn secondary">Download .txt</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/paraphrase.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,83 @@
+{
+  "meta": { "name": "Quality Assurance (long)", "author": "you", "version": "4.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Quality Assurance",
+    "expanded": true,
+    "children": [
+      {
+        "id": "standards",
+        "topic": "Standards",
+        "children": [
+          {"id": "iso", "topic": "ISO"},
+          {"id": "sixsigma", "topic": "Six Sigma"},
+          {"id": "cmm", "topic": "CMMI"},
+          {
+            "id": "bench",
+            "topic": "Benchmarking",
+            "children": [
+              {"id": "industry", "topic": "Industry Benchmarks"},
+              {"id": "internal", "topic": "Internal Baselines"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "testing",
+        "topic": "Testing",
+        "expanded": true,
+        "children": [
+          {"id": "unit", "topic": "Unit"},
+          {"id": "integration", "topic": "Integration"},
+          {"id": "system", "topic": "System"},
+          {"id": "accept", "topic": "Acceptance"},
+          {
+            "id": "nonfunc",
+            "topic": "Non-functional",
+            "children": [
+              {"id": "load", "topic": "Load"},
+              {"id": "stress", "topic": "Stress"},
+              {"id": "sec", "topic": "Security"},
+              {"id": "ux", "topic": "Usability"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reviews",
+        "topic": "Reviews",
+        "children": [
+          {"id": "peer", "topic": "Peer"},
+          {"id": "audit", "topic": "Audits"},
+          {"id": "inspect", "topic": "Inspections"}
+        ]
+      },
+      {
+        "id": "metrics",
+        "topic": "Metrics",
+        "children": [
+          {"id": "defect", "topic": "Defect Rate"},
+          {"id": "rework", "topic": "Rework %"},
+          {"id": "complaints", "topic": "Customer Complaints"}
+        ]
+      },
+      {
+        "id": "compliance",
+        "topic": "Compliance",
+        "children": [
+          {"id": "docs", "topic": "Documentation"},
+          {"id": "trace", "topic": "Traceability"},
+          {
+            "id": "audits",
+            "topic": "Audits",
+            "children": [
+              {"id": "internal", "topic": "Internal"},
+              {"id": "external", "topic": "External"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "meta": { "name": "Product Roadmap (long)", "author": "you", "version": "4.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root", "topic": "Product Roadmap", "expanded": true,
+    "children": [
+      {
+        "id": "themes", "topic": "Themes", "expanded": true,
+        "children": [
+          { "id": "th_acq", "topic": "Acquisition" },
+          { "id": "th_act", "topic": "Activation" },
+          { "id": "th_ret", "topic": "Retention" },
+          { "id": "th_rev", "topic": "Revenue" },
+          { "id": "th_perf", "topic": "Performance/Infra" }
+        ]
+      },
+      {
+        "id": "planning", "topic": "Planning", "expanded": true,
+        "children": [
+          { "id": "qplan", "topic": "Quarterly planning" },
+          {
+            "id": "milestones", "topic": "Milestones",
+            "children": [
+              { "id": "ms_m1", "topic": "M1: Discovery" },
+              { "id": "ms_m2", "topic": "M2: Build" },
+              { "id": "ms_m3", "topic": "M3: Beta" },
+              { "id": "ms_m4", "topic": "M4: GA" }
+            ]
+          },
+          {
+            "id": "deps", "topic": "Dependencies",
+            "children": [
+              { "id": "dep_be", "topic": "Backend/API" },
+              { "id": "dep_fe", "topic": "Frontend" },
+              { "id": "dep_data", "topic": "Data/ETL" },
+              { "id": "dep_sec", "topic": "Security/Compliance" }
+            ]
+          },
+          { "id": "risks", "topic": "Risks/Assumptions" }
+        ]
+      },
+      {
+        "id": "delivery", "topic": "Delivery",
+        "children": [
+          { "id": "backlog", "topic": "Backlog mgmt" },
+          { "id": "sprint", "topic": "Sprint goals" },
+          { "id": "release", "topic": "Release trains" },
+          { "id": "post", "topic": "Post-release review" }
+        ]
+      },
+      {
+        "id": "align", "topic": "Alignment",
+        "children": [
+          { "id": "stake", "topic": "Stakeholders" },
+          { "id": "comms", "topic": "Comms plan" },
+          { "id": "cadence", "topic": "Review cadence" }
+        ]
+      }
+    ]
+  }
+}

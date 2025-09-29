@@ -1,0 +1,93 @@
+{
+  "meta": {"name": "Kế hoạch học kỳ", "author": "you", "version": "3.0"},
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Kế hoạch học kỳ",
+    "expanded": true,
+    "children": [
+      {
+        "id": "mt",
+        "topic": "Mục tiêu",
+        "expanded": true,
+        "children": [
+          {"id": "gpa", "topic": "GPA ≥ 3.4"},
+          {"id": "lang", "topic": "IELTS 6.5"},
+          {"id": "proj", "topic": "1 dự án portfolio"},
+          {"id": "habit", "topic": "Thói quen đọc 30’/ngày"}
+        ]
+      },
+      {
+        "id": "mon",
+        "topic": "Môn học",
+        "expanded": true,
+        "children": [
+          {
+            "id": "mon_csdl",
+            "topic": "CSDL",
+            "children": [
+              {"id": "csdl_lab", "topic": "Lab hằng tuần"},
+              {"id": "csdl_mid", "topic": "Giữa kỳ 25%"},
+              {"id": "csdl_final", "topic": "Cuối kỳ 40%"}
+            ]
+          },
+          {"id": "mon_xs", "topic": "XS-Thống kê"},
+          {
+            "id": "mon_laptrinh",
+            "topic": "Lập trình",
+            "children": [
+              {"id": "lt_hw", "topic": "Bài tập coding"},
+              {"id": "lt_quiz", "topic": "Quiz online"}
+            ]
+          },
+          {"id": "mon_anh", "topic": "TA chuyên ngành"}
+        ]
+      },
+      {
+        "id": "lich",
+        "topic": "Lịch học",
+        "children": [
+          {"id": "t1_4", "topic": "Tuần 1–4: on-boarding"},
+          {"id": "t5_8", "topic": "Tuần 5–8: tăng tốc"},
+          {"id": "t9_12", "topic": "Tuần 9–12: dự án nhỏ"},
+          {"id": "t13_15", "topic": "Tuần 13–15: ôn thi"}
+        ]
+      },
+      {
+        "id": "duan",
+        "topic": "Dự án",
+        "children": [
+          {
+            "id": "duan_chude",
+            "topic": "Chủ đề",
+            "children": [
+              {"id": "da_web", "topic": "Web mini"},
+              {"id": "da_data", "topic": "Phân tích dữ liệu"}
+            ]
+          },
+          {"id": "duan_team", "topic": "Team 3–4 người"},
+          {"id": "duan_moc", "topic": "Mốc: Proposal → MVP → Demo"}
+        ]
+      },
+      {
+        "id": "danhgia",
+        "topic": "Đánh giá",
+        "children": [
+          {"id": "dg_cc", "topic": "Chuyên cần 10%"},
+          {"id": "dg_gk", "topic": "Giữa kỳ 30%"},
+          {"id": "dg_ck", "topic": "Cuối kỳ 40%"},
+          {"id": "dg_da", "topic": "Dự án 20%"}
+        ]
+      },
+      {
+        "id": "thoiquen",
+        "topic": "Thói quen",
+        "children": [
+          {"id": "th_pomo", "topic": "Pomodoro 25’"},
+          {"id": "th_rev", "topic": "Review CN"},
+          {"id": "th_health", "topic": "Tập thể dục 3x/tuần"}
+        ]
+      }
+    ]
+  }
+}

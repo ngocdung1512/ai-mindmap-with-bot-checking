@@ -1,0 +1,93 @@
+{
+  "meta": {"name": "Lộ trình Data Science", "author": "you", "version": "3.0"},
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Lộ trình Data Science",
+    "expanded": true,
+    "children": [
+      {
+        "id": "math",
+        "topic": "Toán nền tảng",
+        "children": [
+          {"id": "linear", "topic": "Đại số tuyến tính"},
+          {"id": "prob", "topic": "Xác suất - Thống kê"},
+          {"id": "calc", "topic": "Giải tích cơ bản"}
+        ]
+      },
+      {
+        "id": "prog",
+        "topic": "Lập trình",
+        "children": [
+          {"id": "py", "topic": "Python cơ bản"},
+          {"id": "py_ds", "topic": "NumPy / Pandas"},
+          {"id": "sql", "topic": "SQL"},
+          {"id": "oop", "topic": "OOP / Testing (ít)"}
+        ]
+      },
+      {
+        "id": "ds_basic",
+        "topic": "Nền tảng DS",
+        "children": [
+          {"id": "eda", "topic": "EDA"},
+          {"id": "viz", "topic": "Visualization (Matplotlib/Altair)"},
+          {"id": "clean", "topic": "Data cleaning"}
+        ]
+      },
+      {
+        "id": "ml",
+        "topic": "Machine Learning",
+        "children": [
+          {"id": "sup", "topic": "Supervised"},
+          {"id": "unsup", "topic": "Unsupervised"},
+          {"id": "feat", "topic": "Feature engineering"},
+          {"id": "eval", "topic": "Evaluation/Validation"}
+        ]
+      },
+      {
+        "id": "dl",
+        "topic": "Deep Learning",
+        "children": [
+          {"id": "nn", "topic": "Neural Networks"},
+          {"id": "cv", "topic": "Computer Vision"},
+          {"id": "nlp", "topic": "NLP"},
+          {"id": "train", "topic": "Training tricks"}
+        ]
+      },
+      {
+        "id": "de",
+        "topic": "Data Engineering",
+        "children": [
+          {"id": "ingest", "topic": "Ingestion"},
+          {"id": "warehouse", "topic": "Warehouse"},
+          {"id": "spark", "topic": "Spark (tuỳ chọn)"}
+        ]
+      },
+      {
+        "id": "deploy",
+        "topic": "Triển khai",
+        "children": [
+          {"id": "api", "topic": "API (FastAPI)"},
+          {"id": "mlops", "topic": "MLOps cơ bản"},
+          {
+            "id": "monitor",
+            "topic": "Monitor",
+            "children": [
+              {"id": "drift", "topic": "Data/Concept drift"},
+              {"id": "log", "topic": "Logging/Alert"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "career",
+        "topic": "Lộ trình nghề nghiệp",
+        "children": [
+          {"id": "analyst", "topic": "Data Analyst"},
+          {"id": "scientist", "topic": "Data Scientist"},
+          {"id": "engineer", "topic": "ML Engineer"}
+        ]
+      }
+    ]
+  }
+}

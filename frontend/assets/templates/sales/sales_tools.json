@@ -1,0 +1,61 @@
+{
+  "meta": { "name": "Sales Tools", "author": "you", "version": "3.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Sales Tools",
+    "expanded": true,
+    "children": [
+      {
+        "id": "crm",
+        "topic": "CRM",
+        "children": [
+          { "id": "crm_obj", "topic": "Objects (Acc/Con/Oppty)" },
+          { "id": "crm_dash", "topic": "Dashboards" }
+        ]
+      },
+      {
+        "id": "comms",
+        "topic": "Comms",
+        "children": [
+          { "id": "seq", "topic": "Sequences" },
+          { "id": "dial", "topic": "Dialer/Recorder (mỏng)" }
+        ]
+      },
+      {
+        "id": "intel",
+        "topic": "Intelligence",
+        "expanded": true,
+        "children": [
+          { "id": "intent", "topic": "Intent/Signals" },
+          { "id": "callai", "topic": "Call AI/Transcripts" },
+          { "id": "news", "topic": "Company/Competitor news" },
+          {
+            "id": "alerts",
+            "topic": "Alerts",
+            "children": [
+              { "id": "al_rules", "topic": "Rules" },
+              { "id": "al_routing", "topic": "Routing" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ops",
+        "topic": "RevOps",
+        "children": [
+          {
+            "id": "ops_terr",
+            "topic": "Territories",
+            "children": [
+              { "id": "terr_geo", "topic": "Geo/Vertical" },
+              { "id": "terr_size", "topic": "Size/ICP" }
+            ]
+          },
+          { "id": "ops_policy", "topic": "Rules of Engagement" },
+          { "id": "ops_sync", "topic": "Data Sync/ETL" }
+        ]
+      }
+    ]
+  }
+}

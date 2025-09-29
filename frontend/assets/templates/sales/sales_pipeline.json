@@ -1,0 +1,80 @@
+{
+  "meta": { "name": "Sales Pipeline (long)", "author": "you", "version": "4.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Sales Pipeline",
+    "expanded": true,
+    "children": [
+      {
+        "id": "stages",
+        "topic": "Stages",
+        "expanded": true,
+        "children": [
+          {"id": "pros", "topic": "Prospecting"},
+          {
+            "id": "disc",
+            "topic": "Discovery",
+            "children": [
+              {"id": "qual", "topic": "Qualification"},
+              {"id": "pain", "topic": "Pain Analysis"}
+            ]
+          },
+          {
+            "id": "demo",
+            "topic": "Demo",
+            "children": [
+              {"id": "tailor", "topic": "Tailored Demos"},
+              {"id": "poc", "topic": "POC/Trial"}
+            ]
+          },
+          {"id": "prop", "topic": "Proposal"},
+          {"id": "neg", "topic": "Negotiation"},
+          {"id": "close", "topic": "Closed Won/Lost"}
+        ]
+      },
+      {
+        "id": "forecast",
+        "topic": "Forecast",
+        "children": [
+          {"id": "weight", "topic": "Weighted Pipeline"},
+          {
+            "id": "scen",
+            "topic": "Scenarios",
+            "children": [
+              {"id": "best", "topic": "Best Case"},
+              {"id": "likely", "topic": "Most Likely"},
+              {"id": "worst", "topic": "Worst Case"}
+            ]
+          },
+          {
+            "id": "cov",
+            "topic": "Coverage",
+            "children": [
+              {"id": "ratio", "topic": "Coverage Ratio"},
+              {"id": "multi", "topic": "Multi-threaded Deals"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hygiene",
+        "topic": "Hygiene",
+        "children": [
+          {"id": "next", "topic": "Next Steps"},
+          {"id": "data", "topic": "Data Hygiene"},
+          {"id": "sla", "topic": "SLA Compliance"}
+        ]
+      },
+      {
+        "id": "revops",
+        "topic": "RevOps",
+        "children": [
+          {"id": "play", "topic": "Playbooks"},
+          {"id": "comp", "topic": "Comp/Quota"},
+          {"id": "enable", "topic": "Enablement"}
+        ]
+      }
+    ]
+  }
+}

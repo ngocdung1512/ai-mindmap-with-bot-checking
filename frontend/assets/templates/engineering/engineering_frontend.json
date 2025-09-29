@@ -1,0 +1,66 @@
+{
+  "meta": { "name": "Frontend Modules", "author": "you", "version": "3.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Frontend",
+    "expanded": true,
+    "children": [
+      {
+        "id": "ui",
+        "topic": "UI Architecture",
+        "expanded": true,
+        "children": [
+          { "id": "comp", "topic": "Componentization" },
+          { "id": "designsys", "topic": "Design System" },
+          { "id": "routing", "topic": "Routing/Code-Splitting" },
+          {
+            "id": "ssr",
+            "topic": "SSR/SSG",
+            "children": [
+              { "id": "next", "topic": "Next.js" },
+              { "id": "astro", "topic": "Astro (tuỳ chọn)" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "topic": "State Management",
+        "children": [
+          { "id": "redux", "topic": "Redux/RTK" },
+          { "id": "query", "topic": "React Query" },
+          { "id": "context", "topic": "Context/Signals" }
+        ]
+      },
+      {
+        "id": "perf",
+        "topic": "Performance",
+        "children": [
+          { "id": "lcp", "topic": "LCP/CLS/TTI" },
+          { "id": "memo", "topic": "Memoization" },
+          { "id": "lazy", "topic": "Lazy & Preload" },
+          { "id": "images", "topic": "Images/AVIF/WebP" }
+        ]
+      },
+      {
+        "id": "tooling",
+        "topic": "Tooling",
+        "children": [
+          { "id": "bundler", "topic": "Vite/webpack" },
+          { "id": "lint", "topic": "ESLint/Prettier" },
+          { "id": "type", "topic": "TypeScript strict" }
+        ]
+      },
+      {
+        "id": "a11y",
+        "topic": "Accessibility",
+        "children": [
+          { "id": "aria", "topic": "ARIA roles" },
+          { "id": "contrast", "topic": "Contrast/Color" },
+          { "id": "kbd", "topic": "Keyboard nav" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "pro-strategy",
+      "title": "Product Strategy",
+      "thumb": "../../thumbs/background/product/pro1.jpg",
+      "preview": "../../thumbs/previews/product/pro1_preview.jpg",
+      "json": "product_strategy.json",
+      "defaultLayout": "balanced"
+    },
+    {
+      "id": "pro-roadmap",
+      "title": "Roadmap Planning",
+      "thumb": "../../thumbs/background/product/pro2.jpg",
+      "preview": "../../thumbs/previews/product/pro2_preview.jpg",
+      "json": "product_roadmap.json",
+      "defaultLayout": "vertical"
+    },
+    {
+      "id": "pro-design",
+      "title": "Product Design",
+      "thumb": "../../thumbs/background/product/pro3.jpg",
+      "preview": "../../thumbs/previews/product/pro3_preview.jpg",
+      "json": "product_design.json",
+      "defaultLayout": "classic"
+    },
+    {
+      "id": "pro-metrics",
+      "title": "Key Metrics",
+      "thumb": "../../thumbs/background/product/pro4.jpg",
+      "preview": "../../thumbs/previews/product/pro4_preview.jpg",
+      "json": "product_metrics.json",
+      "defaultLayout": "all-left"
+    },
+    {
+      "id": "pro-launch",
+      "title": "Launch Planning",
+      "thumb": "../../thumbs/background/product/pro5.jpg",
+      "preview": "../../thumbs/previews/product/pro5_preview.jpg",
+      "json": "product_launch.json",
+      "defaultLayout": "force"
+    }
+  ]
+}

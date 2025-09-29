@@ -1,0 +1,77 @@
+{
+  "meta": { "name": "Product Design (long)", "author": "you", "version": "4.1" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Product Design",
+    "expanded": true,
+    "children": [
+      {
+        "id": "research",
+        "topic": "User Research",
+        "children": [
+          { "id": "persona", "topic": "Personas" },
+          { "id": "jtbd", "topic": "Jobs-to-be-Done" },
+          { "id": "journey", "topic": "Journey Mapping" },
+          {
+            "id": "surveys",
+            "topic": "Surveys & Interviews",
+            "children": [
+              { "id": "qual", "topic": "Qualitative" },
+              { "id": "quan", "topic": "Quantitative" }
+            ]
+          },
+          { "id": "field", "topic": "Field study" }
+        ]
+      },
+      {
+        "id": "ux",
+        "topic": "UX",
+        "expanded": true,
+        "children": [
+          { "id": "ia", "topic": "Information Architecture" },
+          { "id": "flows", "topic": "User Flows" },
+          {
+            "id": "wire",
+            "topic": "Wireframes",
+            "children": [
+              { "id": "low", "topic": "Low-fi" },
+              { "id": "mid", "topic": "Mid-fi" },
+              { "id": "hi", "topic": "Hi-fi" }
+            ]
+          },
+          { "id": "proto", "topic": "Prototyping (Clickable)" },
+          { "id": "iter", "topic": "Iteration & feedback" }
+        ]
+      },
+      {
+        "id": "ui",
+        "topic": "UI",
+        "children": [
+          { "id": "dsys", "topic": "Design System" },
+          {
+            "id": "comp",
+            "topic": "Components",
+            "children": [
+              { "id": "btn", "topic": "Buttons" },
+              { "id": "form", "topic": "Forms" },
+              { "id": "nav", "topic": "Navigation" }
+            ]
+          },
+          { "id": "a11y", "topic": "Accessibility" },
+          { "id": "theming", "topic": "Theming & Dark mode" }
+        ]
+      },
+      {
+        "id": "validation",
+        "topic": "Validation",
+        "children": [
+          { "id": "usab", "topic": "Usability Tests" },
+          { "id": "ab", "topic": "A/B Testing" },
+          { "id": "multi", "topic": "Multivariate testing" },
+          { "id": "heatmap", "topic": "Heatmaps/Analytics" }
+        ]
+      }
+    ]
+  }
+}

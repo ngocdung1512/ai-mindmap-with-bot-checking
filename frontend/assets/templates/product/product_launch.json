@@ -1,0 +1,66 @@
+{
+  "meta": { "name": "Launch Planning (long)", "author": "you", "version": "4.1" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Product Launch",
+    "expanded": true,
+    "children": [
+      {
+        "id": "readiness",
+        "topic": "Readiness",
+        "expanded": true,
+        "children": [
+          { "id": "ship", "topic": "Ship Criteria/Exit gates" },
+          { "id": "privacy", "topic": "Security/Privacy checks" },
+          { "id": "support", "topic": "Support playbooks" },
+          {
+            "id": "risk",
+            "topic": "Risk & Rollback",
+            "children": [
+              { "id": "runbook", "topic": "Runbook/Oncall" },
+              { "id": "backup", "topic": "Backups/Restore drills" },
+              { "id": "toggle", "topic": "Feature Flags/Kill switch" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "marketing",
+        "topic": "Marketing",
+        "children": [
+          { "id": "msg", "topic": "Messaging/Positioning" },
+          { "id": "content", "topic": "Content Plan (blogs/videos)" },
+          {
+            "id": "chan",
+            "topic": "Channels",
+            "children": [
+              { "id": "email", "topic": "Email campaigns" },
+              { "id": "social", "topic": "Social media" },
+              { "id": "pr", "topic": "PR/Influencers" }
+            ]
+          },
+          { "id": "event", "topic": "Launch Event" }
+        ]
+      },
+      {
+        "id": "release",
+        "topic": "Release",
+        "children": [
+          { "id": "phased", "topic": "Phased rollout" },
+          { "id": "canary", "topic": "Canary release" },
+          { "id": "incident", "topic": "Incident plan" }
+        ]
+      },
+      {
+        "id": "post",
+        "topic": "Post-Launch",
+        "children": [
+          { "id": "loop", "topic": "Feedback loop" },
+          { "id": "review", "topic": "Metrics review" },
+          { "id": "iter", "topic": "Iteration roadmap" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "meta": { "name": "Project Management", "author": "you", "version": "3.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Projects",
+    "expanded": true,
+    "children": [
+      {
+        "id": "plan",
+        "topic": "Planning",
+        "expanded": true,
+        "children": [
+          { "id": "charter", "topic": "Charter" },
+          { "id": "timeline", "topic": "Timeline" },
+          { "id": "budget", "topic": "Budget" },
+          {
+            "id": "deps",
+            "topic": "Dependencies",
+            "children": [
+              { "id": "dep_it", "topic": "IT systems" },
+              { "id": "dep_vendor", "topic": "Vendors" }
+            ]
+          },
+          { "id": "risk", "topic": "Risks/Assumptions" }
+        ]
+      },
+      {
+        "id": "exec",
+        "topic": "Execution",
+        "children": [
+          { "id": "tasks", "topic": "Tasks/Kanban" },
+          { "id": "collab", "topic": "Collaboration" },
+          { "id": "status", "topic": "Status updates" }
+        ]
+      },
+      {
+        "id": "monitor",
+        "topic": "Monitoring",
+        "children": [
+          { "id": "kpi", "topic": "KPIs" },
+          { "id": "risk_mgmt", "topic": "Risk mgmt" },
+          { "id": "deps_watch", "topic": "Dependency watch" }
+        ]
+      },
+      {
+        "id": "closing",
+        "topic": "Closing",
+        "children": [
+          { "id": "deliver", "topic": "Deliverables" },
+          { "id": "retro", "topic": "Retrospective" },
+          { "id": "lessons", "topic": "Lessons learned" }
+        ]
+      }
+    ]
+  }
+}

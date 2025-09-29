@@ -1,0 +1,72 @@
+{
+  "meta": { "name": "DevOps Workflow", "author": "you", "version": "3.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "DevOps",
+    "expanded": true,
+    "children": [
+      {
+        "id": "cicd",
+        "topic": "CI/CD",
+        "expanded": true,
+        "children": [
+          { "id": "gha", "topic": "GitHub Actions" },
+          { "id": "gitlab", "topic": "GitLab CI" },
+          { "id": "jenkins", "topic": "Jenkins" },
+          { "id": "pipelines", "topic": "Pipelines as code" },
+          { "id": "artifact", "topic": "Artifacts/Registry" }
+        ]
+      },
+      {
+        "id": "iac",
+        "topic": "Infrastructure as Code",
+        "children": [
+          { "id": "tf", "topic": "Terraform" },
+          { "id": "ansible", "topic": "Ansible" },
+          { "id": "cfn", "topic": "CloudFormation" }
+        ]
+      },
+      {
+        "id": "containers",
+        "topic": "Containers & Orchestration",
+        "children": [
+          { "id": "docker", "topic": "Docker" },
+          { "id": "k8s", "topic": "Kubernetes" },
+          { "id": "helm", "topic": "Helm charts" },
+          { "id": "autoscale", "topic": "Autoscaling/HPA" }
+        ]
+      },
+      {
+        "id": "observ",
+        "topic": "Observability",
+        "children": [
+          { "id": "metrics", "topic": "Prometheus" },
+          { "id": "dash", "topic": "Grafana" },
+          { "id": "traces", "topic": "OpenTelemetry" },
+          { "id": "alerts", "topic": "Alert routing" }
+        ]
+      },
+      {
+        "id": "release",
+        "topic": "Release Strategy",
+        "children": [
+          { "id": "blue", "topic": "Blue/Green" },
+          { "id": "canary", "topic": "Canary" },
+          { "id": "feature", "topic": "Feature flags" }
+        ]
+      },
+      {
+        "id": "sec",
+        "topic": "Security/Compliance",
+        "children": [
+          { "id": "sast", "topic": "SAST/DAST" },
+          { "id": "deps", "topic": "Dependency scan" },
+          { "id": "secrets", "topic": "Secrets scanning" },
+          { "id": "sigstore", "topic": "Image signing/SBOM" },
+          { "id": "policies", "topic": "OPA/Policy as code" }
+        ]
+      }
+    ]
+  }
+}

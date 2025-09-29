@@ -1,0 +1,84 @@
+{
+  "meta": { "name": "Product Strategy (long)", "author": "you", "version": "4.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Product Strategy",
+    "expanded": true,
+    "children": [
+      {
+        "id": "vision",
+        "topic": "Vision & Mission",
+        "children": [
+          {"id": "prob", "topic": "Problem Statement"},
+          {"id": "users", "topic": "Target Users"},
+          {"id": "vp", "topic": "Value Proposition"},
+          {"id": "differ", "topic": "Differentiation"},
+          {
+            "id": "road",
+            "topic": "10-year Outlook",
+            "children": [
+              {"id": "market_evo", "topic": "Market Evolution"},
+              {"id": "tech_evo", "topic": "Tech Trends"},
+              {"id": "soc_evo", "topic": "Socio-economic Shifts"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "market",
+        "topic": "Market Analysis",
+        "children": [
+          {"id": "seg", "topic": "Segmentation"},
+          {"id": "comp", "topic": "Competitors"},
+          {
+            "id": "swot",
+            "topic": "SWOT",
+            "children": [
+              {"id": "strength", "topic": "Strengths"},
+              {"id": "weak", "topic": "Weaknesses"},
+              {"id": "opp", "topic": "Opportunities"},
+              {"id": "threat", "topic": "Threats"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "strategy",
+        "topic": "Strategic Bets",
+        "children": [
+          {"id": "pos", "topic": "Positioning"},
+          {"id": "price", "topic": "Pricing/Packaging"},
+          {
+            "id": "channels",
+            "topic": "Channels",
+            "children": [
+              {"id": "direct", "topic": "Direct Sales"},
+              {"id": "partners", "topic": "Partners"},
+              {"id": "marketplace", "topic": "Marketplaces"}
+            ]
+          },
+          {"id": "gtm", "topic": "Go-to-Market"}
+        ]
+      },
+      {
+        "id": "exec",
+        "topic": "Execution",
+        "children": [
+          {"id": "themes", "topic": "Themes"},
+          {"id": "epics", "topic": "Epics"},
+          {"id": "roadmap", "topic": "Roadmap Cadence"},
+          {
+            "id": "align",
+            "topic": "Stakeholder Alignment",
+            "children": [
+              {"id": "eng", "topic": "Engineering"},
+              {"id": "mkt", "topic": "Marketing"},
+              {"id": "sales", "topic": "Sales"}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

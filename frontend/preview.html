@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Preview | AI Mindmap (D3)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    html,body{margin:0;height:100%;}
+    #wrap{width:1200px;height:675px;display:flex;align-items:center;justify-content:center;}
+    #c{position:relative;width:100%;height:100%;}
+    .node-rect { fill:#ffffff; stroke:#2563eb; stroke-width:1.2px; rx:6; }
+    .node-text { font:13px/1.35 sans-serif; fill:#111827; }
+    .link { fill:none; stroke:#9ca3af; stroke-width:1.2px; }
+  </style>
+</head>
+<body>
+  <div id="wrap"><div id="c"></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+
+  <script>
+    const qs = new URLSearchParams(location.search);
+    const host = document.getElementById('c');
+
+    const normalize = s => (s||'').toLowerCase().replace(/_/g,'-');
+    const layout = normalize(qs.get('layout') || 'classic');
+    const jsonUrl = qs.get('json');
+    const bgUrl   = qs.get('bg') || '';
+    if (bgUrl) host.style.background = `url('${bgUrl}') center/cover no-repeat`;
+
+    const JSMIND_LIKE = new Set(['classic','all-left','all-right','balanced']);
+
+    const deepClone = o => JSON.parse(JSON.stringify(o));
+    const countDesc = n => (!n?.children || !n.children.length) ? 1 : 1 + n.children.reduce((a,c)=>a+countDesc(c),0);
+    const rootOf = m => (m?.data || m || {});
+
+    async function loadMind(u){ const r=await fetch(u,{cache:'no-store'}); if(!r.ok)throw new Error('Fetch JSON failed'); return r.json(); }
+
+    function ensureSvg(){
+      host.innerHTML = '';
+      const W = host.clientWidth || 1200, H = host.clientHeight || 675;
+      const svg = d3.select('#c').append('svg').attr('width', W).attr('height', H);
+      const g = svg.append('g'), zoomG = g.append('g');
+      function fit(pad=60){
+        const b = g.node().getBBox();
+        svg.attr('viewBox', `${b.x-pad} ${b.y-pad} ${Math.max(10,b.width+pad*2)} ${Math.max(10,b.height+pad*2)}`);
+      }
+      return {svg,g,zoomG,W,H,fit};
+    }
+    function drawNode(g, x, y, text){
+      const paddingX=10, paddingY=6, limit=18;
+      const t=g.append('text').attr('class','node-text').attr('x',x).attr('y',y).attr('text-anchor','middle').attr('dominant-baseline','middle');
+      const words=(text||'').toString().split(/\s+/);let line='',lines=[];
+      for(const w of words){ if((line+' '+w).trim().length>limit){lines.push(line);line=w;} else line=(line?line+' ':'')+w; }
+      lines.push(line); t.text(null); lines.forEach((l,i)=>t.append('tspan').text(l).attr('x',x).attr('dy', i?'1.2em':'0'));
+      const b=t.node().getBBox();
+      g.insert('rect','text').attr('class','node-rect').attr('x',b.x-paddingX).attr('y',b.y-paddingY).attr('width',Math.max(40,b.width+paddingX*2)).attr('height',Math.max(18,b.height+paddingY*2));
+    }
+    const linkPath=(x1,y1,x2,y2)=>{ const mx=(x1+x2)/2; return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; };
+
+    function renderTwoSided(mind){
+      const {svg,g,zoomG,W,H,fit}=ensureSvg();
+      const root = deepClone(rootOf(mind));
+      const kids=root.children||[];
+      let left=[], right=[];
+      if(layout==='all-left'){left=kids;}
+      else if(layout==='all-right'){right=kids;}
+      else if(layout==='balanced'){
+        const s=kids.map(n=>({n,w:countDesc(n)})).sort((a,b)=>b.w-a.w); let L=0,R=0;
+        for(const it of s){ if(L<=R){left.push(it.n); L+=it.w;} else {right.push(it.n); R+=it.w;} }
+      }else{ kids.forEach((n,i)=> (i%2===0?left:right).push(n)); }
+
+      const cx=W/2, cy=H/2, levelGap=160, sideWidth=420, nodeGap=80;
+      drawNode(zoomG, cx, cy, root.topic||'Root');
+
+      function side(nodes, sgn){
+        const total=(nodes.length-1)*nodeGap;
+        nodes.forEach((n,idx)=>{ n._x=cx+sgn*levelGap; n._y=cy-total/2+idx*nodeGap; });
+        const q=nodes.map(n=>({node:n,depth:1,parent:{_x:cx,_y:cy}}));
+        while(q.length){
+          const {node,depth,parent}=q.shift();
+          zoomG.append('path').attr('class','link').attr('d', linkPath(parent._x,parent._y,node._x,node._y));
+          drawNode(zoomG,node._x,node._y,node.topic||node.id);
+          const ch=node.children||[]; if(!ch.length) continue;
+          const lvlX=cx+sgn*(levelGap+depth*sideWidth/2); const tot=(ch.length-1)*(nodeGap*0.8);
+          ch.forEach((c,i)=>{ c._x=lvlX; c._y=node._y - tot/2 + i*(nodeGap*0.8); q.push({node:c,depth:depth+1,parent:node}); });
+        }
+      }
+      side(left,-1); side(right,1);
+      fit(80);
+    }
+
+    function hify(m){ const rec=n=>({ name:n.topic||n.id, children:(n.children||[]).map(rec) }); return rec(rootOf(m)); }
+    async function render(){
+      const mind = await loadMind(jsonUrl);
+      if (JSMIND_LIKE.has(layout)) return renderTwoSided(mind);
+      // bổ sung nhanh: vertical tree
+      const {g,zoomG,W,H,fit} = ensureSvg();
+      const root = d3.hierarchy(hify(mind)); d3.tree().size([H-80, W-160])(root);
+      zoomG.selectAll('.link').data(root.links()).enter().append('path').attr('class','link').attr('d', d3.linkHorizontal().x(d=>d.y+120).y(d=>d.x+40));
+      const nodes=zoomG.selectAll('.node').data(root.descendants()).enter().append('g').attr('class','node').attr('transform', d=>`translate(${d.y+120},${d.x+40})`);
+      nodes.each(function(d){ drawNode(d3.select(this),0,0,d.data.name); });
+      fit(60);
+    }
+
+    (async ()=>{ if(!jsonUrl){ host.innerHTML='<div style="padding:16px;color:#ef4444">Thiếu ?json=</div>'; return; } try{ await render(); }catch(e){ console.error(e); host.innerHTML='<div style="padding:16px;color:#ef4444">Không tải được dữ liệu.</div>'; } })();
+  </script>
+</body>
+</html>

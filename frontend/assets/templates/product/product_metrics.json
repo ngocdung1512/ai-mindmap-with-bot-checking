@@ -1,0 +1,57 @@
+{
+  "meta": { "name": "Key Metrics", "author": "you", "version": "3.0" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Product Metrics",
+    "expanded": true,
+    "children": [
+      {
+        "id": "acq",
+        "topic": "Acquisition",
+        "children": [
+          { "id": "traffic", "topic": "Traffic" },
+          { "id": "signup", "topic": "Signup Conversion" },
+          { "id": "cac", "topic": "CAC" }
+        ]
+      },
+      {
+        "id": "eng",
+        "topic": "Engagement",
+        "expanded": true,
+        "children": [
+          { "id": "dau", "topic": "DAU/MAU" },
+          { "id": "act", "topic": "Activation Rate" },
+          { "id": "tot", "topic": "Time on Task" },
+          {
+            "id": "ftu",
+            "topic": "FTUX",
+            "children": [
+              { "id": "ftu1", "topic": "Time-to-first-value" },
+              { "id": "ftu2", "topic": "Key action completion" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ret",
+        "topic": "Retention",
+        "children": [
+          { "id": "coh", "topic": "Cohorts" },
+          { "id": "churn", "topic": "Churn" },
+          { "id": "react", "topic": "Reactivation" },
+          { "id": "stick", "topic": "Stickiness (DAU/MAU)" }
+        ]
+      },
+      {
+        "id": "rev",
+        "topic": "Revenue",
+        "children": [
+          { "id": "arpu", "topic": "ARPU/ARPPU" },
+          { "id": "ltv", "topic": "LTV" },
+          { "id": "exp", "topic": "Expansion (ít nhánh)" }
+        ]
+      }
+    ]
+  }
+}

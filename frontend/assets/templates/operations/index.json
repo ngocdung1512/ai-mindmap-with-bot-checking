@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "oper-process",
+      "title": "Business Processes",
+      "thumb": "../../thumbs/background/operations/oper1.jpg",
+      "preview": "../../thumbs/previews/operations/oper1_preview.jpg",
+      "json": "operations_process.json",
+      "defaultLayout": "balanced"
+    },
+    {
+      "id": "oper-team",
+      "title": "Team Management",
+      "thumb": "../../thumbs/background/operations/oper2.jpg",
+      "preview": "../../thumbs/previews/operations/oper2_preview.jpg",
+      "json": "operations_team.json",
+      "defaultLayout": "classic"
+    },
+    {
+      "id": "oper-quality",
+      "title": "Quality Assurance",
+      "thumb": "../../thumbs/background/operations/oper3.png",
+      "preview": "../../thumbs/previews/operations/oper3_preview.jpg",
+      "json": "operations_quality.json",
+      "defaultLayout": "horizontal"
+    },
+    {
+      "id": "oper-projects",
+      "title": "Project Management",
+      "thumb": "../../thumbs/background/operations/oper4.jpg",
+      "preview": "../../thumbs/previews/operations/oper4_preview.jpg",
+      "json": "operations_projects.json",
+      "defaultLayout": "vertical"
+    },
+    {
+      "id": "oper-strategy",
+      "title": "Operations Strategy",
+      "thumb": "../../thumbs/background/operations/oper5.jpg",
+      "preview": "../../thumbs/previews/operations/oper5_preview.jpg",
+      "json": "operations_strategy.json",
+      "defaultLayout": "all-right"
+    }
+  ]
+}

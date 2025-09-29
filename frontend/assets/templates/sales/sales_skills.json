@@ -1,0 +1,58 @@
+{
+  "meta": { "name": "Sales Skills (long)", "author": "you", "version": "4.1" },
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Sales Skills",
+    "expanded": true,
+    "children": [
+      {
+        "id": "disc",
+        "topic": "Discovery",
+        "children": [
+          { "id": "openq", "topic": "Open/Probe Questions" },
+          { "id": "listen", "topic": "Active Listening" },
+          {
+            "id": "painmap",
+            "topic": "Pain/Impact Map",
+            "children": [
+              { "id": "pain_now", "topic": "Current state" },
+              { "id": "pain_future", "topic": "Desired outcomes" },
+              { "id": "pain_value", "topic": "Quantify impact" }
+            ]
+          },
+          { "id": "note", "topic": "Notes/Summary" }
+        ]
+      },
+      {
+        "id": "demo",
+        "topic": "Demo",
+        "children": [
+          { "id": "tailor", "topic": "Tailored flows" },
+          { "id": "story", "topic": "Storytelling" },
+          { "id": "interact", "topic": "Interactive demos" },
+          { "id": "objection", "topic": "Objection handling" }
+        ]
+      },
+      {
+        "id": "nego",
+        "topic": "Negotiation",
+        "children": [
+          { "id": "batna", "topic": "BATNA/Anchoring" },
+          { "id": "giveget", "topic": "Give-Get" },
+          { "id": "multi", "topic": "Multi-threaded contacts" },
+          { "id": "redlines", "topic": "Legal/Redlines" }
+        ]
+      },
+      {
+        "id": "closing",
+        "topic": "Closing",
+        "children": [
+          { "id": "signals", "topic": "Buying signals" },
+          { "id": "map", "topic": "Mutual Action Plan" },
+          { "id": "signoff", "topic": "Sign-off & Handoff" }
+        ]
+      }
+    ]
+  }
+}

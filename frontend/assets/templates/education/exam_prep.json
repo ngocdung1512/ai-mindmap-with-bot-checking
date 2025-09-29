@@ -1,0 +1,55 @@
+{
+  "meta": {"name": "Ôn thi THPT", "author": "you", "version": "3.0"},
+  "format": "node_tree",
+  "data": {
+    "id": "root",
+    "topic": "Ôn thi THPT",
+    "expanded": true,
+    "children": [
+      {
+        "id": "mon",
+        "topic": "Môn thi",
+        "expanded": true,
+        "children": [
+          {"id": "toan", "topic": "Toán"},
+          {"id": "van", "topic": "Văn"},
+          {"id": "anh", "topic": "Anh"},
+          {"id": "ly", "topic": "Vật lý"},
+          {"id": "hoa", "topic": "Hóa học"},
+          {"id": "sinh", "topic": "Sinh học"},
+          {"id": "su", "topic": "Lịch sử"},
+          {"id": "dia", "topic": "Địa lý"},
+          {"id": "gdcd", "topic": "GDCD"}
+        ]
+      },
+      {
+        "id": "ke_hoach",
+        "topic": "Kế hoạch",
+        "children": [
+          {"id": "t1_4", "topic": "Tuần 1–4: ôn nền tảng"},
+          {"id": "t5_8", "topic": "Tuần 5–8: luyện đề"},
+          {"id": "t9_10", "topic": "Tuần 9–10: tổng ôn"},
+          {"id": "t11", "topic": "Tuần 11: đề mô phỏng thời gian"}
+        ]
+      },
+      {
+        "id": "tai_nguyen",
+        "topic": "Tài nguyên",
+        "children": [
+          {"id": "de_cu", "topic": "Đề minh họa/đề cũ"},
+          {"id": "sach", "topic": "Sách tham khảo"},
+          {"id": "online", "topic": "Website/Video bài giảng"}
+        ]
+      },
+      {
+        "id": "meo",
+        "topic": "Mẹo & Sức khỏe",
+        "children": [
+          {"id": "time", "topic": "Quản lý thời gian"},
+          {"id": "tam_ly", "topic": "Ổn định tâm lý"},
+          {"id": "sleep", "topic": "Ngủ đủ/ăn uống điều độ"}
+        ]
+      }
+    ]
+  }
+}
